@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 Personal Budget Hypothesis — Johnny Nel</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230F766E%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22700%22>R</text></svg>" />
   <meta name="description" content="2027 personal budget visual hypothesis: overview, clickable merchant breakdowns, housing transition, dam targets, and January–December 2027 monthly budget." />
   <style>
     :root {
@@ -66,6 +67,7 @@
       border-bottom: 1px solid var(--border);
       margin: 0 -16px 20px; padding: 10px 16px;
     }
+    @media (max-width: 639px) { .controls-wrap { position: static; } }
     @media (min-width: 640px) { .controls-wrap { margin: 0 -28px 24px; padding: 10px 28px; } }
     .controls-inner {
       max-width: 1040px; margin: 0 auto;
@@ -380,10 +382,11 @@
     .drawer {
       position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
       width: min(560px, 100vw); background: var(--surface); box-shadow: var(--shadow-lg);
-      transform: translateX(100%); transition: transform 0.22s ease;
+      transform: translateX(100%); visibility: hidden; pointer-events: none;
+      transition: transform 0.22s ease, visibility 0.22s ease;
       display: flex; flex-direction: column;
     }
-    .drawer.open { transform: translateX(0); }
+    .drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
     @media (max-width: 640px) {
       .drawer {
         top: auto; left: 0; right: 0; bottom: 0; width: 100vw; max-height: 86vh;
