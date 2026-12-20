@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Personal Budget Hypothesis — Johnny Nel</title>
+  <meta name="description" content="2027 personal budget visual hypothesis: required income, expense categories, income categories, dam targets, and reserve plan." />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F4F2EC;
+      --border: #E6E2D8;
+      --border-strong: #D6D0C4;
+      --ink: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --accent: #0F766E;
+      --accent-soft: #E6F4F1;
+      --accent-dark: #115E59;
+      --warm: #B45309;
+      --warm-soft: #FEF3C7;
+      --rose: #BE123C;
+      --rose-soft: #FFE4E6;
+      --slate-bar: #334155;
+      --blue-bar: #1D4ED8;
+      --purple-bar: #6D28D9;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 16px rgba(24, 24, 27, 0.03);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 15px;
+      padding-bottom: 64px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 0;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 36px 28px 0;
+      }
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pill-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      color: var(--ink-secondary);
+      font-size: 14px;
+      max-width: 68ch;
+    }
+
+    /* Scenario Switcher */
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .scenario-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .scenario-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Cards & Sections */
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 24px;
+      }
+    }
+
+    /* Hero Grid */
+    .hero-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDFCF9 100%);
+      border: 1px solid var(--border-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .hero-grid {
+        grid-template-columns: 1.35fr 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+    }
+
+    .hero-primary {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .hero-amount {
+      font-size: clamp(2.15rem, 6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .hero-unit {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .hero-annual {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    .hero-household-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-household-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 480px) and (max-width: 759px) {
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stat-tile {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .stat-tile.gap {
+      background: #FFF7F7;
+      border-color: #FECDD3;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .stat-tile.gap .stat-value {
+      color: var(--rose);
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Stacked Composition Bar */
+    .stack-bar {
+      display: flex;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+      margin: 14px 0 12px;
+      gap: 2px;
+    }
+
+    .stack-seg {
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Waterfall Table */
+    .waterfall {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wf-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .wf-row:last-child {
+      border-bottom: none;
+    }
+
+    .wf-row.subtotal {
+      background: var(--surface-subtle);
+      margin: 4px -12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-bottom: none;
+      font-weight: 600;
+    }
+
+    .wf-row.total {
+      background: var(--ink);
+      color: #FFFFFF;
+      margin: 8px -12px 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-bottom: none;
+      font-weight: 700;
+    }
+
+    .wf-row.total .wf-desc {
+      color: #D4D4D8;
+    }
+
+    .wf-row.deduct {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .wf-title {
+      font-size: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wf-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .wf-amt {
+      font-size: 14px;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .wf-row.total .wf-amt {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.3;
+      vertical-align: middle;
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .badge-warm {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .badge-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .badge-muted {
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Income & Expense Category Bars */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 5px;
+    }
+
+    .bar-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .bar-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .bar-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 560px) {
+      .summary-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .strip-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .strip-box span:first-child {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .strip-box span:last-child {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Expense Category Grid */
+    .expense-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .expense-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cat-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cat-total {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cat-pct {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .line-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      padding-top: 6px;
+    }
+
+    .line-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #ECE9E2;
+      font-size: 13.5px;
+    }
+
+    .line-row:last-child {
+      border-bottom: none;
+    }
+
+    .line-name {
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .line-amt {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cat-footnote {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* Dam & Reserve */
+    .dam-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .dam-grid {
+        grid-template-columns: 1.35fr 0.9fr;
+      }
+    }
+
+    .dam-targets {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 500px) {
+      .dam-targets {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dam-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: var(--surface-subtle);
+    }
+
+    .dam-box.featured {
+      background: var(--accent-soft);
+      border-color: #99D5CC;
+    }
+
+    .dam-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+    }
+
+    .dam-box-amt {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 4px 0 2px;
+    }
+
+    .dam-box-fill {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Dam Visual Gauge */
+    .dam-visual {
+      margin: 18px 0 14px;
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+    }
+
+    .dam-visual-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .dam-tank {
+      position: relative;
+      height: 44px;
+      border-radius: 10px;
+      background: #E2E8F0;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .dam-segment {
+      border-right: 1px dashed rgba(15, 118, 110, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      position: relative;
+    }
+
+    .dam-segment:last-child {
+      border-right: none;
+    }
+
+    .dam-segment.stage1 {
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.16), rgba(15, 118, 110, 0.24));
+      color: var(--accent-dark);
+    }
+
+    .dam-segment.stage2 {
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.08), rgba(15, 118, 110, 0.12));
+    }
+
+    .dam-segment.stage3 {
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.03), rgba(15, 118, 110, 0.06));
+    }
+
+    .dam-markers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .reserve-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .reserve-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warm-soft);
+      color: var(--warm);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Assumptions List */
+    .assumptions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .assumptions-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .assumptions-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .check-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .assumptions-list strong {
+      color: var(--ink);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <span class="eyebrow">Johnny Nel · 2027 Budget Plan</span>
+        <span class="pill-note">Working hypothesis · Not tax advice</span>
+      </div>
+      <h1>2027 Income &amp; Expense Dashboard</h1>
+      <p class="subtitle">
+        A clean view of what income needs to look like in 2027 to cover living expenses, debt payments, a Money Reset safety dam, 10% Pay Yourself First, and a 30% SARS tax hypothesis.
+      </p>
+      <div class="scenario-bar" role="tablist" aria-label="Budget scenarios">
+        <button class="scenario-btn active" data-scenario="headline" role="tab" aria-selected="true">Headline (1-month dam)</button>
+        <button class="scenario-btn" data-scenario="dam3" role="tab" aria-selected="false">3-month dam fill</button>
+        <button class="scenario-btn" data-scenario="nopjn" role="tab" aria-selected="false">Excl. R27,547 Pay Just Now</button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="card hero-card" aria-label="Headline income needed">
+      <div class="hero-grid">
+        <div class="hero-primary">
+          <div>
+            <div class="hero-label">Income you need to earn (Johnny's own)</div>
+            <div class="hero-amount num">
+              <span id="hero-johnny-monthly">R260,228.92</span><span class="hero-unit">/ month</span>
+            </div>
+            <div class="hero-annual num">
+              <strong id="hero-johnny-annual">R3,122,747.10</strong> per year (gross, before tax)
+            </div>
+          </div>
+
+          <div class="hero-household-box">
+            <div class="hero-household-row">
+              <span>Total household gross needed</span>
+              <span class="num" id="hero-household-monthly">R270,228.92 / m</span>
+            </div>
+            <div>
+              <span class="num" id="hero-household-annual">R3,242,747.10 / yr</span> · Jeannine's <strong>R10,000.00/m</strong> rent contribution is treated as household income that reduces what Johnny needs to earn himself.
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <div class="stat-label">Current average income (Johnny's own)</div>
+            <div class="stat-value num">R126,663.53</div>
+            <div class="stat-sub num">
+              R1,519,962.36 / yr · Household with Jeannine (R10,000): <strong>R136,663.53/m</strong> (sheet baseline was R137,663.53 with R11,000).
+            </div>
+          </div>
+          <div class="stat-tile gap">
+            <div class="stat-label">Monthly income gap to close</div>
+            <div class="stat-value num" id="hero-gap-monthly">R133,565.39</div>
+            <div class="stat-sub num">
+              <strong id="hero-gap-annual">R1,602,784.74 / yr</strong> · Same gap on both household and Johnny's own basis.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATERFALL BUILD-UP -->
+    <section class="section" aria-label="How the income target is built">
+      <div class="section-head">
+        <h2>How the required income builds up</h2>
+        <span class="section-sub" id="wf-scenario-note">Headline: 1-month dam filled over 12 months</span>
+      </div>
+      <div class="card">
+        <div class="stack-bar" id="stack-bar" aria-hidden="true">
+          <div class="stack-seg" id="seg-ess" style="width: 19.1%; background: #0F766E;"></div>
+          <div class="stack-seg" id="seg-nth" style="width: 6.6%; background: #14B8A6;"></div>
+          <div class="stack-seg" id="seg-debt" style="width: 35.7%; background: #334155;"></div>
+          <div class="stack-seg" id="seg-save" style="width: 8.6%; background: #1D4ED8;"></div>
+          <div class="stack-seg" id="seg-tax" style="width: 30.0%; background: #B45309;"></div>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background:#0F766E"></span>Essentials (<span id="leg-ess">19.1%</span>)</span>
+          <span class="legend-item"><span class="dot" style="background:#14B8A6"></span>Nice-to-have (<span id="leg-nth">6.6%</span>)</span>
+          <span class="legend-item"><span class="dot" style="background:#334155"></span>Debt &amp; interest (<span id="leg-debt">35.7%</span>)</span>
+          <span class="legend-item"><span class="dot" style="background:#1D4ED8"></span>Dam + 10% PYF (<span id="leg-save">8.6%</span>)</span>
+          <span class="legend-item"><span class="dot" style="background:#B45309"></span>30% SARS tax (<span id="leg-tax">30.0%</span>)</span>
+        </div>
+
+        <div class="waterfall">
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">Essential living expenses</div>
+              <div class="wf-desc">Rent (incl. levies), medical aid, medical &amp; therapy, life insurance, groceries, pets, tithe, phone, internet, petrol, supplements, electricity, bank fees, home maintenance</div>
+            </div>
+            <div class="wf-amt num">R51,601.23</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">Nice-to-have spending</div>
+              <div class="wf-desc">Entertainment (R2,500 budget), Apple &amp; subscriptions, clothing/personal care, household &amp; shopping, travel placeholder, unclear items</div>
+            </div>
+            <div class="wf-amt num">R17,970.62</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">Debt payments</div>
+              <div class="wf-desc">Bond, car loans, Palomino personal loan, revolving credit, Payflex / PayJustNow</div>
+            </div>
+            <div class="wf-amt num" id="wf-debt-pay">R91,021.74</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">Overdraft &amp; credit card interest</div>
+              <div class="wf-desc">Monthly interest cost of carrying overdraft and card balances</div>
+            </div>
+            <div class="wf-amt num">R5,350.53</div>
+          </div>
+
+          <div class="wf-row subtotal">
+            <div>
+              <div class="wf-title">Total monthly needs before savings &amp; tax</div>
+            </div>
+            <div class="wf-amt num" id="wf-total-exp">R165,944.12</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title" id="wf-dam-label">+ Dam fill (1-month dam over 12 months)</div>
+              <div class="wf-desc" id="wf-dam-desc">Builds R51,601.23 safety net across 12 months</div>
+            </div>
+            <div class="wf-amt num" id="wf-dam-amt">R4,300.10</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">= Needs after tax, before Pay Yourself First</div>
+            </div>
+            <div class="wf-amt num" id="wf-before-pyf">R170,244.22</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">+ Pay Yourself First <span class="badge badge-accent">10% of after-tax</span></div>
+              <div class="wf-desc">Calculated by dividing after-tax needs by 0.90</div>
+            </div>
+            <div class="wf-amt num" id="wf-pyf">R18,916.02</div>
+          </div>
+
+          <div class="wf-row subtotal">
+            <div>
+              <div class="wf-title">= After-tax income needed</div>
+            </div>
+            <div class="wf-amt num" id="wf-after-tax">R189,160.25</div>
+          </div>
+
+          <div class="wf-row">
+            <div>
+              <div class="wf-title">+ SARS tax set-aside <span class="badge badge-warm">30% hypothesis · not tax advice</span></div>
+              <div class="wf-desc">Johnny's own 30% gross tax assumption (after-tax income divided by 0.70)</div>
+            </div>
+            <div class="wf-amt num" id="wf-tax">R81,068.68</div>
+          </div>
+
+          <div class="wf-row subtotal">
+            <div>
+              <div class="wf-title">= Total household gross income needed</div>
+            </div>
+            <div class="wf-amt num" id="wf-household">R270,228.92</div>
+          </div>
+
+          <div class="wf-row deduct">
+            <div>
+              <div class="wf-title">− Jeannine's monthly rent contribution</div>
+              <div class="wf-desc">Reduces what Johnny needs to earn himself</div>
+            </div>
+            <div class="wf-amt num">−R10,000.00</div>
+          </div>
+
+          <div class="wf-row total">
+            <div>
+              <div class="wf-title">= Johnny's own gross earnings needed</div>
+              <div class="wf-desc" id="wf-johnny-annual">R3,122,747.10 per year</div>
+            </div>
+            <div class="wf-amt num" id="wf-johnny">R260,228.92</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INCOME CATEGORIES -->
+    <section class="section" aria-label="Current income categories">
+      <div class="section-head">
+        <h2>Current income categories</h2>
+        <span class="section-sub">Monthly averages · updated with Jeannine at R10,000</span>
+      </div>
+      <div class="card">
+        <div class="bar-list">
+          <div>
+            <div class="bar-item-head">
+              <span class="bar-label">CAE</span>
+              <span class="bar-val num">R108,334.78</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 79.3%;"></div></div>
+            <div class="bar-meta">79.3% of household income</div>
+          </div>
+
+          <div>
+            <div class="bar-item-head">
+              <span class="bar-label">Rental</span>
+              <span class="bar-val num">R15,111.88</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 11.1%;"></div></div>
+            <div class="bar-meta">11.1% of household income</div>
+          </div>
+
+          <div>
+            <div class="bar-item-head">
+              <span class="bar-label">Jeannine (rent contribution) <span class="badge badge-accent">Updated</span></span>
+              <span class="bar-val num">R10,000.00</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 7.3%; background: #0D9488;"></div></div>
+            <div class="bar-meta">7.3% of household income · Sheet baseline had R11,000.00; updated to R10,000.00 per Johnny</div>
+          </div>
+
+          <div>
+            <div class="bar-item-head">
+              <span class="bar-label">Prixgig LLC</span>
+              <span class="bar-val num">R2,463.89</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 1.8%;"></div></div>
+            <div class="bar-meta">1.8% of household income</div>
+          </div>
+
+          <div>
+            <div class="bar-item-head">
+              <span class="bar-label">YouTube</span>
+              <span class="bar-val num">R752.98</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 0.6%;"></div></div>
+            <div class="bar-meta">0.6% of household income</div>
+          </div>
+        </div>
+
+        <div class="summary-strip">
+          <div class="strip-box">
+            <span>Johnny's own income (excl. Jeannine)</span>
+            <span class="num">R126,663.53 / m</span>
+          </div>
+          <div class="strip-box">
+            <span>Total household income (incl. R10k Jeannine)</span>
+            <span class="num">R136,663.53 / m</span>
+          </div>
+        </div>
+        <div class="cat-footnote">
+          Note: The previous sheet baseline showed R137,663.53/m because Jeannine's statement average was R11,000.00. Using R10,000.00 adjusts current household income to R136,663.53/m (R1,639,962.36/yr).
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPENSE CATEGORIES -->
+    <section class="section" aria-label="Expense categories">
+      <div class="section-head">
+        <h2>Expense categories</h2>
+        <span class="section-sub num">Total before savings &amp; tax: <strong>R165,944.12 / m</strong> (down R2,137.14 from baseline)</span>
+      </div>
+
+      <div class="expense-grid">
+        <!-- Lifestyle -->
+        <article class="cat-card">
+          <div class="cat-head">
+            <h3 class="cat-name">Lifestyle</h3>
+            <span class="cat-total num">R81,245.32</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 49.0%; background: #0F766E;"></div></div>
+          <div class="cat-pct">49.0% of monthly expenses</div>
+          <ul class="line-list">
+            <li class="line-row"><span class="line-name">Bond</span><span class="line-amt num">R27,689.45</span></li>
+            <li class="line-row"><span class="line-name">Rent (incl. levies) <span class="badge badge-accent">Updated</span></span><span class="line-amt num">R22,500.00</span></li>
+            <li class="line-row"><span class="line-name">Car loans</span><span class="line-amt num">R21,261.03</span></li>
+            <li class="line-row"><span class="line-name">Food (groceries)</span><span class="line-amt num">R2,708.02</span></li>
+            <li class="line-row"><span class="line-name">Entertainment <span class="badge badge-accent">Budgeted</span></span><span class="line-amt num">R2,500.00</span></li>
+            <li class="line-row"><span class="line-name">Phone (data &amp; airtime)</span><span class="line-amt num">R1,447.67</span></li>
+            <li class="line-row"><span class="line-name">Internet</span><span class="line-amt num">R1,319.00</span></li>
+            <li class="line-row"><span class="line-name">Petrol</span><span class="line-amt num">R1,070.15</span></li>
+            <li class="line-row"><span class="line-name">Electricity</span><span class="line-amt num">R750.00</span></li>
+          </ul>
+          <div class="cat-footnote">
+            Entertainment set to R2,500/m (replacing R5,008.53 statement average). Rent set to R22,500/m including levies.
+          </div>
+        </article>
+
+        <!-- Debt -->
+        <article class="cat-card">
+          <div class="cat-head">
+            <h3 class="cat-name">Debt</h3>
+            <span class="cat-total num">R47,421.79</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 28.6%; background: #334155;"></div></div>
+          <div class="cat-pct">28.6% of monthly expenses</div>
+          <ul class="line-list">
+            <li class="line-row"><span class="line-name">Payflex / PayJustNow <span class="badge badge-warm">Check one-off</span></span><span class="line-amt num">R18,197.33</span></li>
+            <li class="line-row"><span class="line-name">Palomino (personal loan)</span><span class="line-amt num">R14,675.00</span></li>
+            <li class="line-row"><span class="line-name">Revolving credit</span><span class="line-amt num">R9,198.93</span></li>
+            <li class="line-row"><span class="line-name">Overdraft interest</span><span class="line-amt num">R2,980.45</span></li>
+            <li class="line-row"><span class="line-name">Credit card interest</span><span class="line-amt num">R2,370.08</span></li>
+          </ul>
+          <div class="cat-footnote">
+            Note: Bond (R27,689.45) and Car loans (R21,261.03) sit under Lifestyle, bringing total monthly debt payments + interest to R96,372.27.
+          </div>
+        </article>
+
+        <!-- Household & other -->
+        <article class="cat-card">
+          <div class="cat-head">
+            <h3 class="cat-name">Household &amp; other</h3>
+            <span class="cat-total num">R14,857.26</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 9.0%; background: #0284C7;"></div></div>
+          <div class="cat-pct">9.0% of monthly expenses</div>
+          <ul class="line-list">
+            <li class="line-row"><span class="line-name">Unclear items <span class="badge badge-warm">To confirm</span></span><span class="line-amt num">R4,420.11</span></li>
+            <li class="line-row"><span class="line-name">Medical, pharmacy &amp; therapy</span><span class="line-amt num">R3,518.64</span></li>
+            <li class="line-row"><span class="line-name">Pets (food, vet &amp; insurance)</span><span class="line-amt num">R2,534.19</span></li>
+            <li class="line-row"><span class="line-name">Clothing, sport &amp; personal care</span><span class="line-amt num">R1,459.67</span></li>
+            <li class="line-row"><span class="line-name">Household &amp; shopping</span><span class="line-amt num">R1,027.68</span></li>
+            <li class="line-row"><span class="line-name">Supplements <span class="badge badge-accent">New</span></span><span class="line-amt num">R1,000.00</span></li>
+            <li class="line-row"><span class="line-name">Travel &amp; accommodation <span class="badge badge-muted">Placeholder</span></span><span class="line-amt num">R500.00</span></li>
+            <li class="line-row"><span class="line-name">Bank fees</span><span class="line-amt num">R396.97</span></li>
+          </ul>
+          <div class="cat-footnote">
+            Separate Levies line (R852.89) removed so levies are not double-counted with Rent. Supplements (R1,000/m) added and counted as a health essential.
+          </div>
+        </article>
+
+        <!-- Insurance + Misc + Maintenance stacked nicely -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <article class="cat-card">
+            <div class="cat-head">
+              <h3 class="cat-name">Insurance</h3>
+              <span class="cat-total num">R12,001.59</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 7.2%; background: #1D4ED8;"></div></div>
+            <div class="cat-pct">7.2% of monthly expenses</div>
+            <ul class="line-list">
+              <li class="line-row"><span class="line-name">Medical aid</span><span class="line-amt num">R8,675.00</span></li>
+              <li class="line-row"><span class="line-name">Life insurance</span><span class="line-amt num">R3,326.59</span></li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h3 class="cat-name">Misc</h3>
+              <span class="cat-total num">R10,093.16</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 6.1%; background: #6D28D9;"></div></div>
+            <div class="cat-pct">6.1% of monthly expenses</div>
+            <ul class="line-list">
+              <li class="line-row"><span class="line-name">Apple &amp; subscriptions</span><span class="line-amt num">R8,063.16</span></li>
+              <li class="line-row"><span class="line-name">Tithe</span><span class="line-amt num">R2,030.00</span></li>
+            </ul>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-head">
+              <h3 class="cat-name">Maintenance</h3>
+              <span class="cat-total num">R325.00</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: 0.8%; background: #71717A;"></div></div>
+            <div class="cat-pct">0.2% of monthly expenses</div>
+            <ul class="line-list">
+              <li class="line-row"><span class="line-name">Home maintenance</span><span class="line-amt num">R325.00</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAM & RESERVE -->
+    <section class="section" aria-label="Dam and business reserve">
+      <div class="section-head">
+        <h2>Dam (safety net) &amp; reserve</h2>
+        <span class="section-sub">Money Reset buffers</span>
+      </div>
+
+      <div class="dam-grid">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
+            <h3 style="font-size:16px; font-weight:700;">Personal Dam</h3>
+            <span class="badge badge-muted">Current balance: Unknown</span>
+          </div>
+          <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:6px;">
+            Sized on <strong>essential monthly living expenses</strong> (<span class="num"><strong>R51,601.23/m</strong></span> — Rent incl. levies, medical aid, medical/pharmacy/therapy, life insurance, groceries, pets, tithe, phone, internet, petrol, supplements treated as a health essential, electricity, bank fees, and home maintenance).
+          </p>
+
+          <div class="dam-targets">
+            <div class="dam-box featured">
+              <div class="dam-box-title">1-Month Dam Target</div>
+              <div class="dam-box-amt num">R51,601.23</div>
+              <div class="dam-box-fill num">Fill over 12m: <strong>R4,300.10 / m</strong></div>
+            </div>
+            <div class="dam-box">
+              <div class="dam-box-title">3-Month Dam Target</div>
+              <div class="dam-box-amt num">R154,803.69</div>
+              <div class="dam-box-fill num">Fill over 12m: <strong>R12,900.31 / m</strong></div>
+            </div>
+          </div>
+
+          <div class="dam-visual">
+            <div class="dam-visual-label">
+              <span>Dam target levels (essentials basis)</span>
+              <span>Current balance not in statements</span>
+            </div>
+            <div class="dam-tank" role="img" aria-label="Three-stage dam target gauge: 1 month R51,601, 2 months R103,202, 3 months R154,804">
+              <div class="dam-segment stage1">Month 1</div>
+              <div class="dam-segment stage2">Month 2</div>
+              <div class="dam-segment stage3">Month 3</div>
+            </div>
+            <div class="dam-markers num">
+              <span>R0</span>
+              <span>R51,601</span>
+              <span>R103,202</span>
+              <span>R154,804</span>
+            </div>
+          </div>
+
+          <p style="font-size:12px; color:var(--ink-muted);">
+            Stricter view (if debt payments and interest are also covered): 1-month target <span class="num">R147,973.50</span> · 3-month target <span class="num">R443,920.50</span>. Available credit is not counted as a safety net.
+          </p>
+        </div>
+
+        <div class="card reserve-card">
+          <div>
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:8px;">Business Operating Reserve</h3>
+            <div class="reserve-status">Status: To set</div>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:14px;">
+              Under the Money Reset framework, business owners keep a <strong>separate business operating reserve</strong> alongside their personal dam to absorb uneven client revenue, contractor/software costs, and provisional tax timing.
+            </p>
+            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:10px;">
+              Because business operating costs are not separated in the personal statements, this reserve cannot be sized automatically — it is held here as a dedicated bucket for Johnny to set once monthly business overheads are confirmed.
+            </p>
+          </div>
+          <div class="cat-footnote">
+            Next step: Confirm monthly fixed business costs (software, team, tax buffer) and multiply by 1–3 months to set your target.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASSUMPTIONS TO CONFIRM -->
+    <section class="section" aria-label="Assumptions to confirm">
+      <div class="section-head">
+        <h2>Assumptions to confirm</h2>
+        <span class="section-sub">Items to review before locking the 2027 plan</span>
+      </div>
+      <div class="card">
+        <ol class="assumptions-list">
+          <li>
+            <span class="check-num">1</span>
+            <div><strong>Travel &amp; accommodation (R500.00/m):</strong> Currently a placeholder from statement averages. Set the monthly amount you want to put aside for trips and flights in 2027.</div>
+          </li>
+          <li>
+            <span class="check-num">2</span>
+            <div><strong>Jeannine's rent contribution (R10,000.00/m vs R11,000.00/m):</strong> Updated to R10,000.00/m per your instruction. The prior sheet baseline used R11,000.00/m from the statement average.</div>
+          </li>
+          <li>
+            <span class="check-num">3</span>
+            <div><strong>R27,547 Pay Just Now debit:</strong> Currently included in the R18,197.33/m Payflex/PayJustNow average. Confirm whether this was a one-off settlement — if excluded, required household gross income drops to <span class="num">R255,653.79/m</span> (Johnny's own: <span class="num">R245,653.79/m</span>).</div>
+          </li>
+          <li>
+            <span class="check-num">4</span>
+            <div><strong>Unclear items (R4,420.11/m):</strong> Kept in Household &amp; other so expenses aren't understated. Review and either reclassify or drop one-offs.</div>
+          </li>
+          <li>
+            <span class="check-num">5</span>
+            <div><strong>December cheque-account statement missing:</strong> Cheque-account averages are based on two statement months because the latest Nov–Dec cheque statement was not provided.</div>
+          </li>
+          <li>
+            <span class="check-num">6</span>
+            <div><strong>SARS tax (30% of gross):</strong> Working hypothesis using your own 30% figure — not tax advice. Confirm actual effective rate, deductions, and entity structure with a registered tax practitioner.</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <footer>
+      <span>Prepared 20 Dec 2026 · South African Rand (ZAR)</span>
+      <span>Category totals only · No account or statement details</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SCENARIOS = {
+        headline: {
+          note: "Headline: 1-month dam filled over 12 months",
+          johnnyMonthly: "R260,228.92",
+          johnnyAnnual: "R3,122,747.10",
+          householdMonthly: "R270,228.92 / m",
+          householdAnnual: "R3,242,747.10 / yr",
+          gapMonthly: "R133,565.39",
+          gapAnnual: "R1,602,784.74 / yr",
+          debtPay: "R91,021.74",
+          totalExp: "R165,944.12",
+          damLabel: "+ Dam fill (1-month dam over 12 months)",
+          damDesc: "Builds R51,601.23 safety net across 12 months",
+          damAmt: "R4,300.10",
+          beforePyf: "R170,244.22",
+          pyf: "R18,916.02",
+          afterTax: "R189,160.25",
+          tax: "R81,068.68",
+          household: "R270,228.92",
+          johnny: "R260,228.92",
+          johnnyAnnualLine: "R3,122,747.10 per year",
+          pct: { ess: 19.1, nth: 6.6, debt: 35.7, save: 8.6, tax: 30.0 }
+        },
+        dam3: {
+          note: "3-month dam (R154,803.69) filled over 12 months",
+          johnnyMonthly: "R273,880.04",
+          johnnyAnnual: "R3,286,560.52",
+          householdMonthly: "R283,880.04 / m",
+          householdAnnual: "R3,406,560.52 / yr",
+          gapMonthly: "R147,216.51",
+          gapAnnual: "R1,766,598.16 / yr",
+          debtPay: "R91,021.74",
+          totalExp: "R165,944.12",
+          damLabel: "+ Dam fill (3-month dam over 12 months)",
+          damDesc: "Builds R154,803.69 safety net across 12 months",
+          damAmt: "R12,900.31",
+          beforePyf: "R178,844.43",
+          pyf: "R19,871.60",
+          afterTax: "R198,716.03",
+          tax: "R85,164.01",
+          household: "R283,880.04",
+          johnny: "R273,880.04",
+          johnnyAnnualLine: "R3,286,560.52 per year",
+          pct: { ess: 18.2, nth: 6.3, debt: 33.9, save: 11.6, tax: 30.0 }
+        },
+        nopjn: {
+          note: "Sensitivity: excludes R27,547 Pay Just Now debit as a one-off (1-month dam)",
+          johnnyMonthly: "R245,653.79",
+          johnnyAnnual: "R2,947,845.51",
+          householdMonthly: "R255,653.79 / m",
+          householdAnnual: "R3,067,845.51 / yr",
+          gapMonthly: "R118,990.26",
+          gapAnnual: "R1,427,883.15 / yr",
+          debtPay: "R81,839.41",
+          totalExp: "R156,761.79",
+          damLabel: "+ Dam fill (1-month dam over 12 months)",
+          damDesc: "Builds R51,601.23 safety net across 12 months",
+          damAmt: "R4,300.10",
+          beforePyf: "R161,061.89",
+          pyf: "R17,895.77",
+          afterTax: "R178,957.65",
+          tax: "R76,696.14",
+          household: "R255,653.79",
+          johnny: "R245,653.79",
+          johnnyAnnualLine: "R2,947,845.51 per year",
+          pct: { ess: 20.2, nth: 7.0, debt: 34.1, save: 8.7, tax: 30.0 }
+        }
+      };
+
+      const buttons = document.querySelectorAll(".scenario-btn");
+      function applyScenario(key) {
+        const s = SCENARIOS[key];
+        if (!s) return;
+        document.getElementById("hero-johnny-monthly").textContent = s.johnnyMonthly;
+        document.getElementById("hero-johnny-annual").textContent = s.johnnyAnnual;
+        document.getElementById("hero-household-monthly").textContent = s.householdMonthly;
+        document.getElementById("hero-household-annual").textContent = s.householdAnnual;
+        document.getElementById("hero-gap-monthly").textContent = s.gapMonthly;
+        document.getElementById("hero-gap-annual").textContent = s.gapAnnual;
+        document.getElementById("wf-scenario-note").textContent = s.note;
+        document.getElementById("wf-debt-pay").textContent = s.debtPay;
+        document.getElementById("wf-total-exp").textContent = s.totalExp;
+        document.getElementById("wf-dam-label").textContent = s.damLabel;
+        document.getElementById("wf-dam-desc").textContent = s.damDesc;
+        document.getElementById("wf-dam-amt").textContent = s.damAmt;
+        document.getElementById("wf-before-pyf").textContent = s.beforePyf;
+        document.getElementById("wf-pyf").textContent = s.pyf;
+        document.getElementById("wf-after-tax").textContent = s.afterTax;
+        document.getElementById("wf-tax").textContent = s.tax;
+        document.getElementById("wf-household").textContent = s.household;
+        document.getElementById("wf-johnny").textContent = s.johnny;
+        document.getElementById("wf-johnny-annual").textContent = s.johnnyAnnualLine;
+
+        document.getElementById("seg-ess").style.width = s.pct.ess + "%";
+        document.getElementById("seg-nth").style.width = s.pct.nth + "%";
+        document.getElementById("seg-debt").style.width = s.pct.debt + "%";
+        document.getElementById("seg-save").style.width = s.pct.save + "%";
+        document.getElementById("seg-tax").style.width = s.pct.tax + "%";
+
+        document.getElementById("leg-ess").textContent = s.pct.ess.toFixed(1) + "%";
+        document.getElementById("leg-nth").textContent = s.pct.nth.toFixed(1) + "%";
+        document.getElementById("leg-debt").textContent = s.pct.debt.toFixed(1) + "%";
+        document.getElementById("leg-save").textContent = s.pct.save.toFixed(1) + "%";
+        document.getElementById("leg-tax").textContent = s.pct.tax.toFixed(1) + "%";
+
+        buttons.forEach(btn => {
+          const isActive = btn.dataset.scenario === key;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        });
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => applyScenario(btn.dataset.scenario));
+      });
+    })();
+  </script>
+</body>
+</html>
