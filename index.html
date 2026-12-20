@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2027 Personal Budget Hypothesis — Johnny Nel</title>
+  <title>2027 Personal Budget — Johnny Nel</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230F766E%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22700%22>R</text></svg>" />
-  <meta name="description" content="2027 personal budget visual hypothesis: overview, clickable merchant breakdowns, housing transition, dam targets, and January–December 2027 monthly budget." />
+  <meta name="description" content="2027 forward personal budget for Johnny Nel: monthly income, expense groups, Money Reset allocations, and statement comparison." />
   <style>
     :root {
       --bg: #FAF9F6;
@@ -42,1366 +42,1248 @@
       color: var(--ink);
       line-height: 1.5;
       font-size: 15px;
-      padding-bottom: 72px;
+      padding-bottom: 64px;
     }
     .num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 20px 16px 0; }
-    @media (min-width: 640px) { .container { padding: 34px 28px 0; } }
+    .container { max-width: 980px; margin: 0 auto; padding: 18px 16px 0; }
+    @media (min-width: 640px) { .container { padding: 32px 28px 0; } }
 
     /* Header */
-    header { margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-    .pill-note {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500;
-      color: var(--ink-secondary); background: var(--surface-subtle); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 999px;
-    }
-    h1 { font-size: clamp(1.55rem, 4vw, 2.15rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; color: var(--ink); }
-    .subtitle { color: var(--ink-secondary); font-size: 14px; max-width: 74ch; }
-
-    /* Sticky Top Controls */
-    .controls-wrap {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(250, 249, 246, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      margin: 0 -16px 20px; padding: 10px 16px;
-    }
-    @media (max-width: 639px) { .controls-wrap { position: static; } }
-    @media (min-width: 640px) { .controls-wrap { margin: 0 -28px 24px; padding: 10px 28px; } }
-    .controls-inner {
-      max-width: 1040px; margin: 0 auto;
+    header { margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .header-top {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .scenario-bar, .nav-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .scenario-btn {
-      appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--ink-secondary); padding: 7px 13px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
     }
-    .scenario-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .scenario-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
-    .nav-pill {
-      text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--ink-secondary);
-      padding: 6px 10px; border-radius: 8px; transition: background 0.15s ease, color 0.15s ease;
+    .hub-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--accent);
+      text-decoration: none; background: var(--accent-soft);
+      border: 1px solid rgba(15, 118, 110, 0.22);
+      padding: 6px 12px; border-radius: 999px;
+      transition: background 0.15s ease;
     }
-    .nav-pill:hover { background: var(--surface-subtle); color: var(--ink); }
+    .hub-link:hover { background: #D1ECE6; }
+    h1 {
+      font-size: clamp(1.55rem, 4.5vw, 2.15rem); font-weight: 750;
+      letter-spacing: -0.025em; line-height: 1.15; color: var(--ink);
+    }
+    .subtitle { color: var(--ink-secondary); font-size: 14px; max-width: 68ch; }
 
-    /* Cards & Sections */
-    .section { margin-top: 28px; scroll-margin-top: 72px; }
+    /* Quick nav */
+    .nav-wrap {
+      margin: 0 -16px 20px; padding: 8px 16px;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(250, 249, 246, 0.92);
+      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .nav-wrap::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) {
+      .nav-wrap {
+        position: sticky; top: 0; z-index: 25;
+        backdrop-filter: blur(10px);
+        margin: 0 -28px 24px; padding: 10px 28px;
+      }
+    }
+    .nav-pills {
+      max-width: 980px; margin: 0 auto;
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    }
+    .nav-pill {
+      flex: 0 0 auto; text-decoration: none; font-size: 12.5px; font-weight: 600;
+      color: var(--ink-secondary); background: var(--surface);
+      border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { background: var(--surface-subtle); color: var(--ink); border-color: var(--border-strong); }
+
+    /* Sections */
+    .section { margin-top: 28px; scroll-margin-top: 68px; }
     .section-head {
       display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px;
+      gap: 6px 12px; margin-bottom: 12px;
     }
-    .section-head h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); }
+    .section-title {
+      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink);
+    }
     .section-sub { font-size: 13px; color: var(--ink-muted); }
-    .card {
+
+    /* Verdict Hero */
+    .verdict-card {
+      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 24px 18px 20px; box-shadow: var(--shadow);
     }
-    @media (min-width: 640px) { .card { padding: 24px; } }
-
-    /* Badges */
-    .badge {
-      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
-      font-size: 11px; font-weight: 600; white-space: nowrap; vertical-align: middle;
+    .verdict-card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--rose);
     }
-    .badge-accent { background: var(--accent-soft); color: var(--accent-dark); }
-    .badge-warm { background: var(--warm-soft); color: var(--warm); }
-    .badge-rose { background: var(--rose-soft); color: var(--rose); }
-    .badge-blue { background: var(--blue-soft); color: var(--blue-bar); }
-    .badge-muted { background: var(--surface-subtle); color: var(--ink-secondary); }
-
-    /* Clickable affordance */
-    .clickable {
-      cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    @media (min-width: 640px) { .verdict-card { padding: 28px 28px 24px; } }
+    .verdict-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px 12px; margin-bottom: 10px;
     }
-    .clickable:hover { background: var(--surface-subtle); }
-    .clickable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .chev { color: var(--ink-muted); font-size: 13px; font-weight: 600; margin-left: 6px; transition: transform 0.15s ease; }
-    .clickable:hover .chev { color: var(--accent); transform: translateX(2px); }
-
-    .action-btn {
-      appearance: none; border: 1px solid var(--accent); background: var(--accent-soft);
-      color: var(--accent-dark); padding: 6px 12px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: all 0.15s ease;
+    .verdict-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--rose); background: var(--rose-soft);
+      padding: 5px 11px; border-radius: 999px;
     }
-    .action-btn:hover { background: var(--accent); color: #FFFFFF; }
-
-    /* Hero */
-    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-    @media (min-width: 780px) { .hero-grid { grid-template-columns: 1.25fr 1fr; gap: 22px; } }
-    .hero-primary { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .hero-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-    .hero-amount { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink); margin-top: 4px; }
-    .hero-unit { font-size: 15px; font-weight: 500; color: var(--ink-muted); margin-left: 4px; }
-    .hero-annual { font-size: 13.5px; color: var(--ink-secondary); margin-top: 4px; }
-    .hero-household-box {
+    .verdict-badge::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--rose);
+    }
+    .verdict-scope {
+      font-size: 12.5px; font-weight: 600; color: var(--ink-muted);
       background: var(--surface-subtle); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px; color: var(--ink-secondary);
-      display: flex; flex-direction: column; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
     }
-    .hero-household-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 600; color: var(--ink); }
+    .verdict-headline {
+      font-size: clamp(1.5rem, 5.2vw, 2.15rem); font-weight: 800;
+      letter-spacing: -0.025em; line-height: 1.15; color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .verdict-headline .short-amt { color: var(--rose); }
+    .verdict-desc {
+      font-size: 14px; color: var(--ink-secondary); max-width: 70ch; margin-bottom: 18px;
+    }
 
-    .hero-stats { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .stat-tile {
+    .kpi-grid {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 20px;
+    }
+    @media (min-width: 560px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
+    .kpi-tile {
       background: var(--surface-subtle); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 14px 16px;
+      border-radius: var(--radius-sm); padding: 13px 14px;
     }
-    .stat-tile.gap { background: #FFF5F6; border-color: #FECDD3; }
-    .stat-label { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
-    .stat-value { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-top: 2px; }
-    .stat-tile.gap .stat-value { color: var(--rose); }
-    .stat-sub { font-size: 12.5px; color: var(--ink-secondary); margin-top: 4px; }
+    .kpi-tile.rose { background: #FFF5F6; border-color: #FECDD3; }
+    .kpi-tile.teal { background: #F0FAF8; border-color: #B8E3DC; }
+    .kpi-label {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px;
+    }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .kpi-tile.rose .kpi-val { color: var(--rose); }
+    .kpi-tile.teal .kpi-val { color: var(--accent-dark); }
+    .kpi-sub { font-size: 12px; color: var(--ink-secondary); margin-top: 3px; }
 
-    /* 3-Phase Housing Strip */
-    .phase-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
-    @media (min-width: 720px) { .phase-grid { grid-template-columns: repeat(3, 1fr); } }
-    .phase-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 14px 16px;
-      display: flex; flex-direction: column; gap: 6px;
+    /* Comparison Bars */
+    .compare-box {
+      border-top: 1px solid var(--border); padding-top: 16px;
     }
-    .phase-card.steady { border-color: var(--accent); background: #F8FCFB; }
-    .phase-card.squeeze { border-color: #FCD34D; background: #FFFDF5; }
-    .phase-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .phase-title { font-size: 13px; font-weight: 700; color: var(--ink); }
-    .phase-desc { font-size: 12px; color: var(--ink-secondary); }
-    .phase-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; }
-    .phase-nums strong { display: block; font-size: 13.5px; color: var(--ink); }
-    .phase-nums .gap-txt { color: var(--rose); }
+    .compare-title {
+      font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 12px;
+    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-meta {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 8px; font-size: 13px; margin-bottom: 5px;
+    }
+    .bar-meta strong { color: var(--ink); font-weight: 700; }
+    .bar-track {
+      width: 100%; height: 22px; border-radius: 7px;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      overflow: hidden; display: flex;
+    }
+    .bar-seg { height: 100%; }
+    .bar-seg + .bar-seg { border-left: 1px solid rgba(255, 255, 255, 0.55); }
+    .seg-income { background: var(--accent); }
+    .seg-shortfall-ghost {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFE4E6,
+        #FFE4E6 6px,
+        #FFF5F6 6px,
+        #FFF5F6 12px
+      );
+      border-left: 2px dashed var(--rose);
+    }
+    .seg-life { background: #334155; }
+    .seg-ins { background: #0284C7; }
+    .seg-debt { background: #BE123C; }
+    .seg-int { background: #EA580C; }
+    .seg-misc { background: #94A3B8; }
+    .seg-tax { background: #B45309; }
+    .seg-tithe { background: #6D28D9; }
+    .seg-pyf { background: #0F766E; }
 
-    /* Stack bar & Waterfall */
-    .stack-bar {
-      display: flex; height: 14px; border-radius: 999px; overflow: hidden;
-      background: var(--surface-subtle); margin-bottom: 10px;
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px;
+      font-size: 12px; color: var(--ink-secondary);
     }
-    .stack-seg { height: 100%; transition: width 0.25s ease; }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 12px; color: var(--ink-secondary); margin-bottom: 16px; }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
 
-    .wf-phase-toggle { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
-    .wf-phase-btn {
-      appearance: none; border: none; background: transparent; color: var(--ink-secondary);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    /* Secondary notes under verdict */
+    .alt-notes {
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr; gap: 8px;
     }
-    .wf-phase-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-
-    .waterfall { display: flex; flex-direction: column; }
-    .wf-row {
-      display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
-      padding: 11px 10px; border-bottom: 1px solid var(--border); border-radius: 8px;
+    @media (min-width: 680px) { .alt-notes { grid-template-columns: 1fr 1fr; gap: 10px; } }
+    .alt-note {
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 13px;
+      font-size: 13px; color: var(--ink-secondary);
     }
-    .wf-row:last-child { border-bottom: none; }
-    .wf-title { font-size: 14px; font-weight: 600; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .wf-desc { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
-    .wf-amt { font-size: 14.5px; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: right; }
-    .wf-row.subtotal { background: var(--surface-subtle); margin: 4px 0; border-bottom: none; }
-    .wf-row.deduct .wf-amt { color: var(--accent-dark); }
-    .wf-row.total { background: var(--ink); color: #FFFFFF; margin-top: 8px; border-bottom: none; padding: 14px 14px; }
-    .wf-row.total .wf-title, .wf-row.total .wf-amt { color: #FFFFFF; }
-    .wf-row.total .wf-desc { color: #D4D4D8; }
-    .wf-row.total:hover { background: #27272A; }
-
-    /* Bar List (Income) */
-    .bar-list { display: flex; flex-direction: column; gap: 10px; }
-    .bar-item {
-      padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    .alt-note strong { color: var(--ink); }
+    .alt-note .alt-label {
+      display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 3px;
     }
-    .bar-item:hover { border-color: var(--border); }
-    .bar-item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
-    .bar-label { font-size: 14px; font-weight: 600; color: var(--ink); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .bar-val { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .bar-track { height: 7px; border-radius: 999px; background: var(--surface-subtle); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
-    .bar-meta { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
 
-    .summary-strip { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
-    @media (min-width: 640px) { .summary-strip { grid-template-columns: 1fr 1fr; } }
-    .strip-box {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 11px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-      font-size: 13px; color: var(--ink-secondary); font-weight: 600;
-    }
-    .strip-box .num { color: var(--ink); font-size: 14.5px; font-weight: 700; }
-
-    /* Expense Grid */
-    .expense-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 760px) { .expense-grid { grid-template-columns: 1fr 1fr; } }
-    .cat-card {
+    /* Group cards & clickable rows */
+    .group-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 740px) { .group-grid { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .group-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 18px 18px; box-shadow: var(--shadow);
       display: flex; flex-direction: column;
     }
-    .cat-head {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-      margin-bottom: 8px; padding: 4px 6px; margin: -4px -6px 8px; border-radius: 8px;
-    }
-    .cat-name { font-size: 15.5px; font-weight: 700; color: var(--ink); }
-    .cat-total { font-size: 15.5px; font-weight: 800; color: var(--ink); }
-    .cat-pct { font-size: 12px; color: var(--ink-muted); margin: 5px 0 10px; }
-    .line-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
-    .line-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 7px 8px; margin: 0 -8px; border-radius: 8px; font-size: 13.5px;
-    }
-    .line-name { color: var(--ink-secondary); display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-    .line-amt { font-weight: 600; color: var(--ink); white-space: nowrap; }
-    .line-row.removed .line-name, .line-row.removed .line-amt { text-decoration: line-through; color: var(--ink-muted); }
-    .cat-footnote {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
-      font-size: 12px; color: var(--ink-muted);
-    }
-
-    /* Monthly Budget Table (Desktop) + Month Cards (Mobile) */
-    .budget-table-wrap {
-      overflow-x: auto; -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    table.budget-table {
-      width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 980px;
-    }
-    .budget-table th, .budget-table td {
-      padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap;
-    }
-    .budget-table th:first-child, .budget-table td:first-child {
-      position: sticky; left: 0; z-index: 2; text-align: left; background: var(--surface);
-      min-width: 210px; border-right: 1px solid var(--border); font-weight: 600;
-    }
-    .budget-table thead th {
-      background: var(--surface-subtle); color: var(--ink-secondary); font-weight: 700; font-size: 11.5px;
-      text-transform: uppercase; letter-spacing: 0.04em;
-    }
-    .budget-table thead th:first-child { background: var(--surface-subtle); z-index: 3; }
-    .budget-table thead th.col-squeeze { background: #FEF3C7; color: var(--warm); }
-    .budget-table thead th.col-total { background: #E6F4F1; color: var(--accent-dark); }
-    .budget-table tr.sec-row td {
-      background: var(--surface-subtle); color: var(--ink-muted); font-size: 11px;
-      font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 10px;
-    }
-    .budget-table tr.sec-row td:first-child { background: var(--surface-subtle); }
-    .budget-table tr.sub-row td { font-weight: 700; background: #FAF9F6; color: var(--ink); }
-    .budget-table tr.sub-row td:first-child { background: #FAF9F6; }
-    .budget-table tr.gap-row td { font-weight: 800; background: #FFF5F6; color: var(--rose); border-top: 1.5px solid #FECDD3; }
-    .budget-table tr.gap-row td:first-child { background: #FFF5F6; }
-    .budget-table tr.req-row td { font-weight: 800; background: var(--ink); color: #FFFFFF; }
-    .budget-table tr.req-row td:first-child { background: var(--ink); color: #FFFFFF; }
-    .budget-table tbody tr.clickable:hover td { background: var(--surface-hover); }
-    .budget-table tbody tr.clickable:hover td:first-child { background: var(--surface-hover); color: var(--accent-dark); }
-    .budget-table td.col-total { font-weight: 700; background: rgba(230, 244, 241, 0.35); }
-    .budget-table td.col-squeeze { background: rgba(254, 243, 199, 0.25); }
-
-    /* Mobile Month Cards */
-    .mobile-budget { display: none; }
-    @media (max-width: 760px) {
-      .desktop-budget { display: none; }
-      .mobile-budget { display: block; }
-    }
-    .month-pills {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
-      -webkit-overflow-scrolling: touch;
-    }
-    .month-pill {
-      appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--ink-secondary); padding: 6px 12px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
-    }
-    .month-pill.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
-    .month-pill.squeeze { border-color: #F59E0B; }
-    .mcard-row {
+    .group-head {
       display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-      padding: 8px 6px; border-bottom: 1px solid var(--border); font-size: 13.5px; border-radius: 6px;
+      padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
     }
-    .mcard-row:last-child { border-bottom: none; }
-    .mcard-sec {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--ink-muted); margin: 14px 0 6px;
-    }
-    .mcard-row.sub { font-weight: 700; background: var(--surface-subtle); padding: 9px 10px; margin: 4px 0; border-bottom: none; }
-    .mcard-row.gap { font-weight: 800; background: #FFF5F6; color: var(--rose); padding: 10px; margin-top: 6px; border-bottom: none; }
-    .mcard-row.req { font-weight: 800; background: var(--ink); color: #FFFFFF; padding: 10px; margin-top: 6px; border-bottom: none; }
+    .group-title { font-size: 15.5px; font-weight: 750; color: var(--ink); }
+    .group-total { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .group-sub { font-size: 12px; color: var(--ink-muted); margin-top: -4px; margin-bottom: 10px; }
 
-    /* Dam & Reserve */
-    .dam-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 760px) { .dam-grid { grid-template-columns: 1.25fr 1fr; } }
-    .dam-targets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
-    .dam-box {
+    .line-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .line-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      font: inherit; color: inherit; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 10px; margin: 0 -10px; width: calc(100% + 20px);
+      border-radius: 10px; transition: background 0.14s ease;
+    }
+    .line-btn:hover, .line-btn:focus-visible {
+      background: var(--surface-subtle); outline: none;
+    }
+    .line-btn:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+    .line-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .line-name {
+      font-size: 14px; font-weight: 600; color: var(--ink);
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .line-meta { font-size: 12px; color: var(--ink-muted); }
+    .line-right {
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+      font-size: 14px; font-weight: 700; color: var(--ink);
+    }
+    .line-right.muted-val {
+      font-size: 12.5px; font-weight: 600; color: var(--ink-muted);
       background: var(--surface-subtle); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 14px;
+      padding: 2px 8px; border-radius: 999px;
     }
-    .dam-box.featured { background: var(--accent-soft); border-color: #99F6E4; }
-    .dam-box-title { font-size: 12px; font-weight: 600; color: var(--ink-secondary); }
-    .dam-box-amt { font-size: 1.35rem; font-weight: 800; color: var(--ink); margin: 3px 0; }
-    .dam-box-fill { font-size: 12.5px; color: var(--ink-secondary); }
-    .dam-tank {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      height: 32px; margin-top: 8px;
+    .chev { color: var(--ink-muted); font-size: 15px; font-weight: 400; }
+
+    .chip {
+      display: inline-flex; align-items: center; font-size: 11px; font-weight: 600;
+      padding: 1px 7px; border-radius: 999px; white-space: nowrap;
     }
-    .dam-segment {
-      border-radius: 8px; border: 1px dashed var(--accent); display: flex; align-items: center;
-      justify-content: center; font-size: 11.5px; font-weight: 600; color: var(--accent-dark);
-      background: rgba(15, 118, 110, 0.12);
+    .chip-stmt { background: var(--blue-soft); color: var(--blue-bar); }
+    .chip-diff { background: var(--warm-soft); color: var(--warm); }
+    .chip-pct { background: var(--accent-soft); color: var(--accent-dark); }
+
+    /* Summary strip */
+    .summary-strip {
+      margin-top: 14px; display: grid; grid-template-columns: 1fr; gap: 10px;
     }
-    .dam-segment.stage2 { background: rgba(15, 118, 110, 0.07); }
-    .dam-segment.stage3 { background: rgba(15, 118, 110, 0.03); }
-    .dam-markers { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted); margin-top: 6px; }
-    .reserve-status {
-      display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: var(--radius-sm);
-      background: var(--warm-soft); color: var(--warm); font-size: 13px; font-weight: 700;
+    @media (min-width: 640px) { .summary-strip { grid-template-columns: 1fr 1fr; } }
+    .strip-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 13px 16px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      font-size: 13.5px; color: var(--ink-secondary); font-weight: 600;
+    }
+    .strip-box .num { color: var(--ink); font-size: 15px; font-weight: 800; }
+    .strip-box.highlight { background: #FFF5F6; border-color: #FECDD3; }
+    .strip-box.highlight .num { color: var(--rose); }
+
+    /* Statement differences callout */
+    .diff-box {
+      margin-top: 14px; background: var(--surface-subtle);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 14px 16px; font-size: 13.5px; color: var(--ink-secondary);
+    }
+    .diff-box h3 {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--ink); margin-bottom: 8px;
+    }
+    .diff-list {
+      display: grid; grid-template-columns: 1fr; gap: 6px 18px; list-style: none;
+    }
+    @media (min-width: 640px) { .diff-list { grid-template-columns: 1fr 1fr; } }
+    .diff-list li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+    .diff-list strong { color: var(--ink); }
+
+    /* PYF & Dam explanation */
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .info-grid { grid-template-columns: repeat(3, 1fr); } }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .info-card h3 {
+      font-size: 14.5px; font-weight: 750; color: var(--ink); margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .info-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.5; }
+
+    /* Jan-Mar scenario card */
+    .scenario-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 18px; box-shadow: var(--shadow);
+    }
+    @media (min-width: 640px) { .scenario-card { padding: 20px 24px; } }
+    .scenario-metrics {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px;
+    }
+    @media (min-width: 560px) { .scenario-metrics { grid-template-columns: repeat(3, 1fr); } }
+    .sc-tile {
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 13px;
+    }
+    .sc-tile .lbl { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+    .sc-tile .val { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .sc-tile.rose .val { color: var(--rose); }
+
+    /* Collapsed excluded note */
+    details.excluded-note {
+      margin-top: 18px; background: var(--surface-subtle);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 12px 16px; font-size: 13px; color: var(--ink-secondary);
+    }
+    details.excluded-note summary {
+      cursor: pointer; font-weight: 650; color: var(--ink);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.excluded-note summary::-webkit-details-marker { display: none; }
+    details.excluded-note summary::after {
+      content: "Show ▾"; font-size: 12px; font-weight: 600; color: var(--ink-muted);
+    }
+    details.excluded-note[open] summary::after { content: "Hide ▴"; }
+    .excluded-body {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .excluded-list {
+      list-style: none; display: grid; grid-template-columns: 1fr; gap: 5px 20px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) { .excluded-list { grid-template-columns: 1fr 1fr; } }
+    .excluded-list li {
+      display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px;
     }
 
-    /* Assumptions */
-    .assumptions-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .assumptions-list li {
-      display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--ink-secondary);
-    }
-    .assumptions-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .check-num {
-      width: 24px; height: 24px; border-radius: 999px; background: var(--surface-subtle);
-      border: 1px solid var(--border-strong); color: var(--ink); font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; margin-top: 1px;
-    }
-    .assumptions-list strong { color: var(--ink); }
-
+    /* Footer */
     footer {
       margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--border);
-      font-size: 12px; color: var(--ink-muted); display: flex; flex-wrap: wrap;
-      justify-content: space-between; gap: 8px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; font-size: 13px; color: var(--ink-muted);
     }
 
-    /* Slide-over / Bottom-sheet Drill-down Drawer */
+    /* Drawer */
     .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 90; background: rgba(24, 24, 27, 0.45);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+      position: fixed; inset: 0; background: rgba(24, 24, 27, 0.36);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 50;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; z-index: 100;
-      width: min(560px, 100vw); background: var(--surface); box-shadow: var(--shadow-lg);
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(440px, 100vw); background: var(--surface);
+      box-shadow: var(--shadow-lg); z-index: 60;
+      display: flex; flex-direction: column;
       transform: translateX(100%); visibility: hidden; pointer-events: none;
       transition: transform 0.22s ease, visibility 0.22s ease;
-      display: flex; flex-direction: column;
     }
     .drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
-    @media (max-width: 640px) {
+    @media (max-width: 639px) {
       .drawer {
-        top: auto; left: 0; right: 0; bottom: 0; width: 100vw; max-height: 86vh;
-        border-radius: 20px 20px 0 0; transform: translateY(100%);
+        top: auto; left: 0; right: 0; bottom: 0;
+        width: 100%; max-height: 82vh;
+        border-radius: 18px 18px 0 0;
+        transform: translateY(100%);
       }
       .drawer.open { transform: translateY(0); }
     }
     .drawer-head {
-      padding: 18px 20px; border-bottom: 1px solid var(--border);
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
-    .drawer-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+    .drawer-title { font-size: 1.05rem; font-weight: 750; color: var(--ink); }
     .drawer-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
     .drawer-close {
-      appearance: none; border: 1px solid var(--border); background: var(--surface-subtle);
-      color: var(--ink); width: 32px; height: 32px; border-radius: 999px;
-      font-size: 16px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      border: none; background: var(--surface-subtle); color: var(--ink);
+      width: 32px; height: 32px; border-radius: 999px; cursor: pointer;
+      font-size: 18px; line-height: 1; flex-shrink: 0;
     }
     .drawer-close:hover { background: var(--border); }
     .drawer-body { padding: 18px 20px 28px; overflow-y: auto; flex: 1; }
-    .drawer-summary {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm);
-      padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--ink-secondary);
+    .drawer-compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
     }
-    .drawer-summary strong { color: var(--ink); }
-    .drawer-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .drawer-tab {
-      appearance: none; border: 1px solid var(--border-strong); background: var(--surface);
-      color: var(--ink-secondary); padding: 5px 11px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer;
+    .drawer-stat {
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 12px;
     }
-    .drawer-tab.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-    .merchant-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .merchant-table th {
-      text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--ink-muted); padding: 6px 6px 8px; border-bottom: 1px solid var(--border);
+    .drawer-stat .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .drawer-stat .val { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-top: 3px; }
+    .drawer-note {
+      font-size: 13.5px; color: var(--ink-secondary); line-height: 1.55; margin-bottom: 14px;
     }
-    .merchant-table th:last-child, .merchant-table td:last-child { text-align: right; }
-    .merchant-table td { padding: 9px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .merchant-table tr:last-child td { border-bottom: none; }
-    .m-name { font-weight: 600; color: var(--ink); }
-    .m-meta { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
-    .m-amt { font-weight: 700; color: var(--ink); white-space: nowrap; }
-    .drawer-group-head {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-      margin: 16px 0 6px; padding-bottom: 4px; border-bottom: 1.5px solid var(--border-strong);
-      font-size: 13px; font-weight: 700; color: var(--ink);
+    .drawer-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 12px;
+      background: var(--accent-soft); color: var(--accent-dark);
     }
-    .drawer-group-head:first-child { margin-top: 0; }
+    .drawer-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none;
+    }
+    .drawer-cta:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="header-top">
-        <span class="eyebrow">Johnny Nel · 2027 Budget Plan</span>
-        <span class="pill-note">Working hypothesis · Not tax advice</span>
+        <span class="eyebrow">Johnny Nel · 2027 Forward Budget</span>
+        <a class="hub-link" href="statements.html">See statement transactions →</a>
       </div>
-      <h1>2027 Income &amp; Budget Dashboard</h1>
+      <h1>2027 Personal Budget</h1>
       <p class="subtitle">
-        Updated for the 2027 housing move (bond only from April), Payflex/PayJustNow removed, and YouTube at R1,800/m. <strong>Every category, build-up row, and budget line is clickable</strong> so you can inspect the underlying merchants and review Nice-to-have vs Essential items.
+        Forward monthly plan after the housing move (April onward). Tap any line item to see where the figure comes from and how it compares to bank statements.
       </p>
     </header>
 
-    <div class="controls-wrap">
-      <div class="controls-inner">
-        <div class="scenario-bar" role="tablist" aria-label="Dam scenarios">
-          <button class="scenario-btn active" data-scenario="dam1" role="tab" aria-selected="true">Headline · 1-month dam</button>
-          <button class="scenario-btn" data-scenario="dam3" role="tab" aria-selected="false">3-month dam fill</button>
-        </div>
-        <nav class="nav-pills" aria-label="Sections">
-          <a class="nav-pill" href="#overview">Overview</a>
-          <a class="nav-pill" href="#buildup">Build-up</a>
-          <a class="nav-pill" href="#income">Income</a>
-          <a class="nav-pill" href="#expenses">Expenses</a>
-          <a class="nav-pill" href="#monthly-budget">Jan–Dec Budget</a>
-          <a class="nav-pill" href="#dam">Dam</a>
-          <a class="nav-pill" href="#assumptions">Assumptions</a>
-        </nav>
-      </div>
+    <div class="nav-wrap">
+      <nav class="nav-pills" aria-label="Sections">
+        <a class="nav-pill" href="#verdict">Verdict</a>
+        <a class="nav-pill" href="#income">Income</a>
+        <a class="nav-pill" href="#expenses">Expenses</a>
+        <a class="nav-pill" href="#pyf-dam">PYF &amp; Dam</a>
+        <a class="nav-pill" href="#pre-move">Jan–Mar</a>
+      </nav>
     </div>
 
-    <!-- OVERVIEW / HERO -->
-    <section id="overview" class="section" style="margin-top: 0;" aria-label="Headline overview">
-      <div class="card">
-        <div class="hero-grid">
-          <div class="hero-primary">
-            <div>
-              <div class="hero-label">Steady-state required income · Apr–Dec 2027 (Johnny's own)</div>
-              <div class="hero-amount num">
-                <span id="hero-johnny-steady">R192,653.80</span><span class="hero-unit">/ month</span>
-              </div>
-              <div class="hero-annual num">
-                2027 full-year total (incl. Jan–Mar rent): <strong id="hero-johnny-annual">R2,418,988.43</strong> (avg <strong id="hero-johnny-avg">R201,582.37/m</strong>)
-              </div>
-            </div>
+    <!-- VERDICT -->
+    <section id="verdict" class="section" style="margin-top: 0;" aria-label="Budget verdict">
+      <div class="verdict-card">
+        <div class="verdict-top">
+          <span class="verdict-badge">Not doable yet</span>
+          <span class="verdict-scope">After the move · April onward</span>
+        </div>
+        <div class="verdict-headline">
+          Short by <span class="short-amt num">R51 051.05</span> / month
+        </div>
+        <p class="verdict-desc">
+          On <strong>R117 800</strong> monthly income, this budget requires <strong>R168 851.05</strong> once Lifestyle, Insurance, Debt, Interest &amp; bank charges, Men's group, Travel, SARS tax (30%), Tithe (10%), and Pay Yourself First (10%) are all included.
+        </p>
 
-            <div class="hero-household-box">
-              <div class="hero-household-row">
-                <span>Steady-state household gross needed (Apr–Dec)</span>
-                <span class="num" id="hero-hh-steady">R202,653.80 / m</span>
-              </div>
-              <div class="num">
-                2027 household total: <strong id="hero-hh-annual">R2,538,988.43</strong> (avg <strong id="hero-hh-avg">R211,582.37/m</strong>) · Jeannine's <strong>R10,000/m</strong> is subtracted from gross (alternative after-tax treatment: <strong id="hero-johnny-alt">R188,368.08/m</strong> steady-state).
-              </div>
-            </div>
+        <div class="kpi-grid">
+          <div class="kpi-tile teal">
+            <div class="kpi-label">Monthly Income</div>
+            <div class="kpi-val num">R117 800</div>
+            <div class="kpi-sub">Chris + Jeannine + YouTube</div>
           </div>
-
-          <div class="hero-stats">
-            <div class="stat-tile clickable" tabindex="0" data-drawer="income-all">
-              <div class="stat-label">Current income · Steady-state (Mar–Dec) <span class="chev">›</span></div>
-              <div class="stat-value num">R112,598.67 <span style="font-size:13px;font-weight:500;color:var(--ink-muted)">Johnny</span></div>
-              <div class="stat-sub num">
-                Household (incl. R10k Jeannine): <strong>R122,598.67/m</strong> · Jan–Feb with rental: <strong>R137,710.55/m</strong> · 2027 total: <strong>R1,501,407.80</strong> (Johnny R1,381,407.80).
-              </div>
-            </div>
-            <div class="stat-tile gap clickable" tabindex="0" data-drawer="gap-explain">
-              <div class="stat-label">Monthly income gap · Steady-state (Apr–Dec) <span class="chev">›</span></div>
-              <div class="stat-value num" id="hero-gap-steady">R80,055.13</div>
-              <div class="stat-sub num">
-                2027 full-year gap: <strong id="hero-gap-annual">R1,037,580.63</strong> (avg <strong id="hero-gap-avg">R86,465.05/m</strong>) · Peaks at <strong id="hero-gap-mar">R115,769.41</strong> in March.
-              </div>
-            </div>
+          <div class="kpi-tile">
+            <div class="kpi-label">Total Needed</div>
+            <div class="kpi-val num">R168 851.05</div>
+            <div class="kpi-sub">R109 951.05 cash + R58 900 allocations</div>
+          </div>
+          <div class="kpi-tile rose">
+            <div class="kpi-label">Monthly Shortfall</div>
+            <div class="kpi-val num">−R51 051.05</div>
+            <div class="kpi-sub">Not doable on this income</div>
           </div>
         </div>
 
-        <!-- 3 Housing Transition Phases -->
-        <div class="phase-grid">
-          <div class="phase-card clickable" tabindex="0" data-drawer="phase-janfeb">
-            <div class="phase-top">
-              <span class="phase-title">Jan–Feb 2027</span>
-              <span class="badge badge-muted">Rent + Bond + Rental</span>
+        <div class="compare-box">
+          <div class="compare-title">Income vs Total Needed</div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span><strong>Income</strong> (69.8% of needed)</span>
+              <span class="num"><strong>R117 800.00</strong></span>
             </div>
-            <div class="phase-desc">Current setup: paying rent &amp; bond, tenant rent still coming in.</div>
-            <div class="phase-nums num">
-              <div>Johnny req.<strong id="p1-req">R228,368.08</strong></div>
-              <div>Monthly gap<strong class="gap-txt" id="p1-gap">−R100,657.53</strong></div>
-            </div>
-          </div>
-          <div class="phase-card squeeze clickable" tabindex="0" data-drawer="phase-mar">
-            <div class="phase-top">
-              <span class="phase-title">Mar 2027</span>
-              <span class="badge badge-warm">Transition squeeze</span>
-            </div>
-            <div class="phase-desc">Renters out end Feb; move-in end Mar so March rent is still paid.</div>
-            <div class="phase-nums num">
-              <div>Johnny req.<strong id="p2-req">R228,368.08</strong></div>
-              <div>Monthly gap<strong class="gap-txt" id="p2-gap">−R115,769.41</strong></div>
+            <div class="bar-track" aria-label="Income bar compared to total needed">
+              <div class="bar-seg seg-income" style="width: 69.77%;" title="Income: R117 800"></div>
+              <div class="bar-seg seg-shortfall-ghost" style="width: 30.23%;" title="Shortfall: R51 051.05"></div>
             </div>
           </div>
-          <div class="phase-card steady clickable" tabindex="0" data-drawer="phase-aprdec">
-            <div class="phase-top">
-              <span class="phase-title">Apr–Dec 2027</span>
-              <span class="badge badge-accent">Steady state · Bond only</span>
+
+          <div class="bar-row" style="margin-bottom: 6px;">
+            <div class="bar-meta">
+              <span><strong>Total Needed</strong> (100%)</span>
+              <span class="num"><strong>R168 851.05</strong></span>
             </div>
-            <div class="phase-desc">Moved in: no rent paid, no rental income, bond only.</div>
-            <div class="phase-nums num">
-              <div>Johnny req.<strong id="p3-req">R192,653.80</strong></div>
-              <div>Monthly gap<strong class="gap-txt" id="p3-gap">−R80,055.13</strong></div>
+            <div class="bar-track" aria-label="Stacked breakdown of total needed">
+              <div class="bar-seg seg-life" style="width: 32.05%;" title="Lifestyle: R54 110.33"></div>
+              <div class="bar-seg seg-ins" style="width: 7.52%;" title="Insurance: R12 689.59"></div>
+              <div class="bar-seg seg-debt" style="width: 20.31%;" title="Debt: R34 300.00"></div>
+              <div class="bar-seg seg-int" style="width: 3.47%;" title="Interest & bank charges: R5 851.13"></div>
+              <div class="bar-seg seg-misc" style="width: 1.78%;" title="Men's group & Travel: R3 000.00"></div>
+              <div class="bar-seg seg-tax" style="width: 20.93%;" title="SARS tax 30%: R35 340.00"></div>
+              <div class="bar-seg seg-tithe" style="width: 6.98%;" title="Tithe 10%: R11 780.00"></div>
+              <div class="bar-seg seg-pyf" style="width: 6.98%;" title="Pay Yourself First 10%: R11 780.00"></div>
             </div>
+          </div>
+
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot seg-life"></span>Lifestyle <strong class="num">R54 110.33</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-ins"></span>Insurance <strong class="num">R12 689.59</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-debt"></span>Debt <strong class="num">R34 300</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-int"></span>Interest &amp; bank <strong class="num">R5 851.13</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-misc"></span>Group &amp; Travel <strong class="num">R3 000</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-tax"></span>SARS 30% <strong class="num">R35 340</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-tithe"></span>Tithe 10% <strong class="num">R11 780</strong></span>
+            <span class="legend-item"><span class="legend-dot seg-pyf"></span>PYF 10% <strong class="num">R11 780</strong></span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- WATERFALL BUILD-UP -->
-    <section id="buildup" class="section" aria-label="How required income builds up">
-      <div class="section-head">
-        <div>
-          <h2>How the required income builds up</h2>
-          <span class="section-sub" id="wf-subtitle">Steady-state (Apr–Dec) · 1-month post-move dam · Click any row to inspect</span>
-        </div>
-        <div class="wf-phase-toggle" role="tablist" aria-label="Build-up period">
-          <button class="wf-phase-btn active" data-wfphase="steady">Apr–Dec (Steady)</button>
-          <button class="wf-phase-btn" data-wfphase="janmar">Jan–Mar (With rent)</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="stack-bar" aria-hidden="true">
-          <div class="stack-seg" id="seg-ess" style="background:#0F766E;"></div>
-          <div class="stack-seg" id="seg-nth" style="background:#14B8A6;"></div>
-          <div class="stack-seg" id="seg-debt" style="background:#334155;"></div>
-          <div class="stack-seg" id="seg-save" style="background:#1D4ED8;"></div>
-          <div class="stack-seg" id="seg-tax" style="background:#B45309;"></div>
-        </div>
-        <div class="legend">
-          <span class="legend-item"><span class="dot" style="background:#0F766E"></span>Essentials (<span id="leg-ess">14.4%</span>)</span>
-          <span class="legend-item"><span class="dot" style="background:#14B8A6"></span>Nice-to-have (<span id="leg-nth">8.9%</span>)</span>
-          <span class="legend-item"><span class="dot" style="background:#334155"></span>Debt &amp; interest (<span id="leg-debt">38.6%</span>)</span>
-          <span class="legend-item"><span class="dot" style="background:#1D4ED8"></span>Dam + 10% PYF (<span id="leg-save">8.2%</span>)</span>
-          <span class="legend-item"><span class="dot" style="background:#B45309"></span>30% SARS tax (<span id="leg-tax">30.0%</span>)</span>
-        </div>
-
-        <div class="waterfall">
-          <div class="wf-row clickable" tabindex="0" data-drawer="bucket-essential">
-            <div>
-              <div class="wf-title">Essential living expenses <span class="badge badge-accent">Inspect merchants</span></div>
-              <div class="wf-desc" id="wf-ess-desc">Medical aid, medical/therapy, life insurance, groceries, pets, tithe, phone, internet, petrol, supplements, electricity, bank fees, maintenance (no rent Apr–Dec)</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-ess">R29,101.23</span><span class="chev">›</span></div>
+        <div class="alt-notes">
+          <div class="alt-note">
+            <span class="alt-label">Without 10% Pay Yourself First</span>
+            Total needed drops to <strong class="num">R157 071.05</strong> — still short <strong class="num">R39 271.05 / month</strong>.
           </div>
-
-          <div class="wf-row clickable" tabindex="0" data-drawer="bucket-nth">
-            <div>
-              <div class="wf-title">Nice-to-have spending <span class="badge badge-warm">Review items</span></div>
-              <div class="wf-desc">Apple &amp; subscriptions, unclear items, Entertainment (R2,500 cap), clothing/sport, household &amp; shopping, travel placeholder</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-nth">R17,970.62</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row clickable" tabindex="0" data-drawer="bucket-debt">
-            <div>
-              <div class="wf-title">Debt payments <span class="badge badge-muted">Payflex removed</span></div>
-              <div class="wf-desc">Bond, ABSA + WesBank car loans, Palomino personal loan, revolving credit</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-debt">R72,824.41</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row clickable" tabindex="0" data-drawer="bucket-interest">
-            <div>
-              <div class="wf-title">Overdraft &amp; credit card interest</div>
-              <div class="wf-desc">Monthly interest cost of carrying overdraft and card balances</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-int">R5,350.53</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row subtotal clickable" tabindex="0" data-drawer="review-all">
-            <div><div class="wf-title">Total monthly needs before savings &amp; tax</div></div>
-            <div class="wf-amt num"><span id="wf-exp-total">R125,246.79</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row clickable" tabindex="0" data-drawer="dam-basis">
-            <div>
-              <div class="wf-title" id="wf-dam-label">+ Dam fill (1-month post-move dam over 12 months)</div>
-              <div class="wf-desc" id="wf-dam-desc">Builds R29,101.23 safety net across 12 months (essentials excl. rent)</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-dam">R2,425.10</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row">
-            <div><div class="wf-title">= Needs after tax, before Pay Yourself First</div></div>
-            <div class="wf-amt num" id="wf-before-pyf">R127,671.89</div>
-          </div>
-
-          <div class="wf-row clickable" tabindex="0" data-drawer="pyf-explain">
-            <div>
-              <div class="wf-title">+ Pay Yourself First <span class="badge badge-blue">10% of after-tax</span></div>
-              <div class="wf-desc">Calculated by dividing after-tax needs by 0.90</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-pyf">R14,185.77</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row subtotal">
-            <div><div class="wf-title">= After-tax income needed</div></div>
-            <div class="wf-amt num" id="wf-after-tax">R141,857.66</div>
-          </div>
-
-          <div class="wf-row clickable" tabindex="0" data-drawer="tax-explain">
-            <div>
-              <div class="wf-title">+ SARS tax set-aside <span class="badge badge-warm">30% hypothesis · not tax advice</span></div>
-              <div class="wf-desc">Johnny's 30% gross tax assumption (after-tax income divided by 0.70)</div>
-            </div>
-            <div class="wf-amt num"><span id="wf-tax">R60,796.14</span><span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row subtotal">
-            <div><div class="wf-title">= Total household gross income needed</div></div>
-            <div class="wf-amt num" id="wf-hh">R202,653.80</div>
-          </div>
-
-          <div class="wf-row deduct clickable" tabindex="0" data-drawer="jeannine-explain">
-            <div>
-              <div class="wf-title">− Jeannine's monthly contribution <span class="badge badge-warm">Review post-move</span></div>
-              <div class="wf-desc">Kept at R10,000/m; click for after-tax alternative formula</div>
-            </div>
-            <div class="wf-amt num">−R10,000.00<span class="chev">›</span></div>
-          </div>
-
-          <div class="wf-row total clickable" tabindex="0" data-drawer="gap-explain">
-            <div>
-              <div class="wf-title">= Johnny's own gross earnings needed</div>
-              <div class="wf-desc" id="wf-johnny-sub">Steady-state Apr–Dec · 2027 annual total R2,418,988.43</div>
-            </div>
-            <div class="wf-amt num" id="wf-johnny">R192,653.80</div>
+          <div class="alt-note">
+            <span class="alt-label">If SARS 30% applies to Johnny's income only</span>
+            Tax on Chris + YouTube (<span class="num">R107 800</span>) is <strong class="num">R32 340</strong> (treating Jeannine's <span class="num">R10 000</span> as already after tax). Needed: <strong class="num">R165 851.05</strong> — short <strong class="num">R48 051.05 / month</strong>.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INCOME CATEGORIES -->
-    <section id="income" class="section" aria-label="Current income categories">
+    <!-- INCOME -->
+    <section id="income" class="section" aria-label="Monthly income">
       <div class="section-head">
-        <div>
-          <h2>Current income categories</h2>
-          <span class="section-sub">Click any income source to inspect statement details · YouTube updated to R1,800/m</span>
-        </div>
+        <h2 class="section-title">Monthly Income</h2>
+        <span class="section-sub">Tap any source for details</span>
       </div>
-      <div class="card">
-        <div class="bar-list" id="income-list"></div>
-        <div class="summary-strip">
-          <div class="strip-box">
-            <span>Steady-state Mar–Dec (Johnny / Household)</span>
-            <span class="num">R112,598.67 / R122,598.67</span>
-          </div>
-          <div class="strip-box">
-            <span>Jan–Feb incl. Rental (Johnny / Household)</span>
-            <span class="num">R127,710.55 / R137,710.55</span>
-          </div>
+      <div class="group-card">
+        <div class="group-head">
+          <span class="group-title">Household Income</span>
+          <span class="group-total num">R117 800.00</span>
         </div>
-        <div class="cat-footnote">
-          2027 annual current income: <strong>R1,381,407.80</strong> Johnny's own (avg R115,117.32/m) · <strong>R1,501,407.80</strong> Household incl. R10k Jeannine (avg R125,117.32/m).
-        </div>
+        <ul class="line-list">
+          <li>
+            <button class="line-btn" data-item="inc-chris">
+              <div class="line-left">
+                <span class="line-name">Chris</span>
+                <span class="line-meta">Primary monthly income</span>
+              </div>
+              <span class="line-right num">R106 000.00 <span class="chev">›</span></span>
+            </button>
+          </li>
+          <li>
+            <button class="line-btn" data-item="inc-jeannine">
+              <div class="line-left">
+                <span class="line-name">Jeannine</span>
+                <span class="line-meta">Monthly household contribution</span>
+              </div>
+              <span class="line-right num">R10 000.00 <span class="chev">›</span></span>
+            </button>
+          </li>
+          <li>
+            <button class="line-btn" data-item="inc-youtube">
+              <div class="line-left">
+                <span class="line-name">YouTube</span>
+                <span class="line-meta">Monthly channel income</span>
+              </div>
+              <span class="line-right num">R1 800.00 <span class="chev">›</span></span>
+            </button>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- EXPENSE CATEGORIES -->
-    <section id="expenses" class="section" aria-label="Expense categories">
+    <!-- EXPENSES BY GROUP -->
+    <section id="expenses" class="section" aria-label="Monthly expenses by group">
       <div class="section-head">
-        <div>
-          <h2>Expense categories (steady-state Apr–Dec)</h2>
-          <span class="section-sub num">Steady-state: <strong>R125,246.79/m</strong> · Jan–Mar incl. rent: <strong>R147,746.79/m</strong> · Click any card or line</span>
-        </div>
-        <button class="action-btn" data-drawer="review-nth-vs-ess">Review Nice-to-Have vs Essential ›</button>
-      </div>
-      <div class="expense-grid" id="expense-grid"></div>
-    </section>
-
-    <!-- MONTH-BY-MONTH 2027 BUDGET -->
-    <section id="monthly-budget" class="section" aria-label="2027 Month-by-month budget">
-      <div class="section-head">
-        <div>
-          <h2>2027 Month-by-Month Budget (Jan–Dec)</h2>
-          <span class="section-sub" id="budget-sub">1-month dam fill · Click any line to inspect underlying merchants · Scroll horizontally on desktop</span>
-        </div>
+        <h2 class="section-title">Monthly Expenses &amp; Allocations</h2>
+        <span class="section-sub">Tap any line to compare budget vs statements</span>
       </div>
 
-      <!-- Desktop Table -->
-      <div class="desktop-budget budget-table-wrap">
-        <table class="budget-table" id="budget-table"></table>
-      </div>
-
-      <!-- Mobile Month Cards -->
-      <div class="mobile-budget">
-        <div class="month-pills" id="mobile-month-pills"></div>
-        <div class="card" id="mobile-month-card"></div>
-      </div>
-    </section>
-
-    <!-- DAM & RESERVE -->
-    <section id="dam" class="section" aria-label="Personal dam and business reserve">
-      <div class="section-head">
-        <h2>Dam (safety net) &amp; business reserve</h2>
-        <span class="section-sub">Recalculated on post-move essentials (excl. rent)</span>
-      </div>
-      <div class="dam-grid">
-        <div class="card clickable" tabindex="0" data-drawer="dam-basis">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap;">
-            <h3 style="font-size:16px; font-weight:700;">Personal Dam <span class="chev">›</span></h3>
-            <span class="badge badge-muted">Current balance: Unknown</span>
+      <div class="group-grid">
+        <!-- LIFESTYLE -->
+        <div class="group-card">
+          <div class="group-head">
+            <span class="group-title">Lifestyle</span>
+            <span class="group-total num">R54 110.33</span>
           </div>
-          <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:6px;">
-            Sized on <strong>post-move essential monthly living expenses</strong> (<span class="num"><strong>R29,101.23/m</strong></span> — excludes the R22,500 rent that stops after March). Click to inspect all 13 essential lines.
+          <ul class="line-list">
+            <li>
+              <button class="line-btn" data-item="exp-bond">
+                <div class="line-left">
+                  <span class="line-name">Bond (after the move) <span class="chip chip-stmt">Statement avg</span></span>
+                  <span class="line-meta">Avg of two Fusion statement months</span>
+                </div>
+                <span class="line-right num">R27 689.45 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-car-absa">
+                <div class="line-left">
+                  <span class="line-name">Car — Absa <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Debit order "ABSA Vf"</span>
+                </div>
+                <span class="line-right num">R13 848.62 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-car-wesbank">
+                <div class="line-left">
+                  <span class="line-name">FNB / WesBank car loan <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Internal "WesBank" debit order</span>
+                </div>
+                <span class="line-right num">R6 673.26 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-entertainment">
+                <div class="line-left">
+                  <span class="line-name">Entertainment</span>
+                  <span class="line-meta">Budget target</span>
+                </div>
+                <span class="line-right num">R2 500.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-supplements">
+                <div class="line-left">
+                  <span class="line-name">Supplements</span>
+                  <span class="line-meta">Budget target</span>
+                </div>
+                <span class="line-right num">R1 500.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-internet">
+                <div class="line-left">
+                  <span class="line-name">Home Internet</span>
+                  <span class="line-meta">Budget target</span>
+                </div>
+                <span class="line-right num">R1 450.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-electricity">
+                <div class="line-left">
+                  <span class="line-name">Electricity <span class="chip chip-diff">vs R750 stmt</span></span>
+                  <span class="line-meta">Budget target</span>
+                </div>
+                <span class="line-right num">R350.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-phone">
+                <div class="line-left">
+                  <span class="line-name">Phone <span class="chip chip-diff">vs ~R1 448 stmt</span></span>
+                  <span class="line-meta">Budget target</span>
+                </div>
+                <span class="line-right num">R99.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- RIGHT COLUMN STACK: INSURANCE + DEBT -->
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <!-- INSURANCE -->
+          <div class="group-card">
+            <div class="group-head">
+              <span class="group-title">Insurance</span>
+              <span class="group-total num">R12 689.59</span>
+            </div>
+            <ul class="line-list">
+              <li>
+                <button class="line-btn" data-item="exp-medaid">
+                  <div class="line-left">
+                    <span class="line-name">Medical aid <span class="chip chip-diff">vs R8 675 stmt</span></span>
+                    <span class="line-meta">Budget figure</span>
+                  </div>
+                  <span class="line-right num">R9 363.00 <span class="chev">›</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="line-btn" data-item="exp-life">
+                  <div class="line-left">
+                    <span class="line-name">Life insurance</span>
+                    <span class="line-meta">Budget figure</span>
+                  </div>
+                  <span class="line-right num">R3 326.59 <span class="chev">›</span></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- DEBT -->
+          <div class="group-card">
+            <div class="group-head">
+              <span class="group-title">Debt</span>
+              <span class="group-total num">R34 300.00</span>
+            </div>
+            <ul class="line-list">
+              <li>
+                <button class="line-btn" data-item="exp-palomino">
+                  <div class="line-left">
+                    <span class="line-name">Palomino</span>
+                    <span class="line-meta">Monthly repayment</span>
+                  </div>
+                  <span class="line-right num">R14 800.00 <span class="chev">›</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="line-btn" data-item="exp-revolving">
+                  <div class="line-left">
+                    <span class="line-name">Revolving credit <span class="chip chip-diff">vs R9 198.93 stmt</span></span>
+                    <span class="line-meta">Monthly repayment</span>
+                  </div>
+                  <span class="line-right num">R11 500.00 <span class="chev">›</span></span>
+                </button>
+              </li>
+              <li>
+                <button class="line-btn" data-item="exp-cc">
+                  <div class="line-left">
+                    <span class="line-name">Credit card repayment</span>
+                    <span class="line-meta">Monthly repayment</span>
+                  </div>
+                  <span class="line-right num">R8 000.00 <span class="chev">›</span></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTEREST & BANK CHARGES + ALLOCATIONS -->
+      <div class="group-grid" style="margin-top: 14px;">
+        <!-- INTEREST & BANK CHARGES -->
+        <div class="group-card">
+          <div class="group-head">
+            <span class="group-title">Interest &amp; Bank Charges</span>
+            <span class="group-total num">R5 851.13</span>
+          </div>
+          <div class="group-sub">Latest December 2026 statement charges — included in totals</div>
+          <ul class="line-list">
+            <li>
+              <button class="line-btn" data-item="int-overdraft">
+                <div class="line-left">
+                  <span class="line-name">Overdraft interest <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Charged 19 Dec 2026</span>
+                </div>
+                <span class="line-right num">R2 989.36 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="int-cc">
+                <div class="line-left">
+                  <span class="line-name">Credit card interest <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Charged 17 Dec 2026</span>
+                </div>
+                <span class="line-right num">R2 159.77 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="fee-account">
+                <div class="line-left">
+                  <span class="line-name">Monthly account fee <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Charged 19 Dec 2026 (swept in same day, still a cost)</span>
+                </div>
+                <span class="line-right num">R655.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="fee-credit">
+                <div class="line-left">
+                  <span class="line-name">Monthly credit fee <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Charged 19 Dec 2026</span>
+                </div>
+                <span class="line-right num">R35.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="fee-cc">
+                <div class="line-left">
+                  <span class="line-name">Credit card fee <span class="chip chip-stmt">Statement</span></span>
+                  <span class="line-meta">Charged 11 Dec 2026</span>
+                </div>
+                <span class="line-right num">R12.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- ALLOCATIONS & MISC -->
+        <div class="group-card">
+          <div class="group-head">
+            <span class="group-title">Allocations &amp; Misc</span>
+            <span class="group-total num">R61 900.00</span>
+          </div>
+          <div class="group-sub">
+            Men's group + Travel (<span class="num">R3 000</span> cash) + Tax, Tithe &amp; PYF (<span class="num">R58 900</span>)
+          </div>
+          <ul class="line-list">
+            <li>
+              <button class="line-btn" data-item="alloc-tax">
+                <div class="line-left">
+                  <span class="line-name">SARS tax <span class="chip chip-pct">30%</span></span>
+                  <span class="line-meta">30% of R117 800 (or R32 340 on Johnny's income only)</span>
+                </div>
+                <span class="line-right num">R35 340.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="alloc-tithe">
+                <div class="line-left">
+                  <span class="line-name">Tithe <span class="chip chip-pct">10%</span></span>
+                  <span class="line-meta">10% of R117 800</span>
+                </div>
+                <span class="line-right num">R11 780.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="alloc-pyf">
+                <div class="line-left">
+                  <span class="line-name">Pay Yourself First <span class="chip chip-pct">10%</span></span>
+                  <span class="line-meta">Fills the personal Dam first, then investments</span>
+                </div>
+                <span class="line-right num">R11 780.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="alloc-safety">
+                <div class="line-left">
+                  <span class="line-name">Safety net (personal dam)</span>
+                  <span class="line-meta">Same personal dam as PYF — not double counted</span>
+                </div>
+                <span class="line-right muted-val">Covered by PYF</span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="alloc-biz-reserve">
+                <div class="line-left">
+                  <span class="line-name">Business operating reserve</span>
+                  <span class="line-meta">Separate business buffer — not double counted</span>
+                </div>
+                <span class="line-right muted-val">To set</span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-travel">
+                <div class="line-left">
+                  <span class="line-name">Travel</span>
+                  <span class="line-meta">Monthly budget</span>
+                </div>
+                <span class="line-right num">R2 500.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+            <li>
+              <button class="line-btn" data-item="exp-mensgroup">
+                <div class="line-left">
+                  <span class="line-name">Men's group fee</span>
+                  <span class="line-meta">Monthly fee</span>
+                </div>
+                <span class="line-right num">R500.00 <span class="chev">›</span></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SUMMARY STRIP -->
+      <div class="summary-strip">
+        <div class="strip-box">
+          <span>Cash spending (before tax, tithe &amp; PYF)</span>
+          <span class="num">R109 951.05</span>
+        </div>
+        <div class="strip-box highlight">
+          <span>Total needed (with tax, tithe &amp; PYF)</span>
+          <span class="num">R168 851.05</span>
+        </div>
+      </div>
+
+      <!-- STATEMENT VS BUDGET DIFFERENCES -->
+      <div class="diff-box">
+        <h3>Notable differences vs bank statements</h3>
+        <ul class="diff-list">
+          <li><span>Phone</span><span class="num">Budget <strong>R99</strong> vs statement avg ~<strong>R1 448</strong></span></li>
+          <li><span>Electricity</span><span class="num">Budget <strong>R350</strong> vs statement avg <strong>R750</strong></span></li>
+          <li><span>Medical aid</span><span class="num">Budget <strong>R9 363</strong> vs statement <strong>R8 675</strong></span></li>
+          <li><span>Revolving credit</span><span class="num">Budget <strong>R11 500</strong> vs statement <strong>R9 198.93</strong></span></li>
+        </ul>
+      </div>
+
+      <!-- COLLAPSED NOTE FOR EXCLUDED LIVING COSTS -->
+      <details class="excluded-note">
+        <summary>Left out on purpose (not paying going forward)</summary>
+        <div class="excluded-body">
+          <p>
+            These statement categories are intentionally left out of this forward budget and have <strong>zero effect</strong> on any totals or the shortfall above:
           </p>
-          <div class="dam-targets">
-            <div class="dam-box featured">
-              <div class="dam-box-title">1-Month Dam Target</div>
-              <div class="dam-box-amt num">R29,101.23</div>
-              <div class="dam-box-fill num">Fill over 12m: <strong>R2,425.10 / m</strong></div>
-            </div>
-            <div class="dam-box">
-              <div class="dam-box-title">3-Month Dam Target</div>
-              <div class="dam-box-amt num">R87,303.69</div>
-              <div class="dam-box-fill num">Fill over 12m: <strong>R7,275.31 / m</strong></div>
-            </div>
-          </div>
-          <div class="dam-tank" role="img" aria-label="Three-stage dam gauge: 1 month R29,101, 2 months R58,202, 3 months R87,304">
-            <div class="dam-segment">Month 1</div>
-            <div class="dam-segment stage2">Month 2</div>
-            <div class="dam-segment stage3">Month 3</div>
-          </div>
-          <div class="dam-markers num">
-            <span>R0</span><span>R29,101</span><span>R58,202</span><span>R87,304</span>
-          </div>
-          <p style="font-size:12px; color:var(--ink-muted); margin-top:12px;">
-            Stricter view (post-move essentials + debt payments + interest): 1-month <span class="num"><strong>R107,276.17</strong></span> · 3-month <span class="num"><strong>R321,828.51</strong></span>. Previous pre-move essentials basis with rent was R51,601.23. Available credit is not counted as a safety net.
+          <ul class="excluded-list">
+            <li><span>Apple &amp; subscriptions</span><span class="num">R8 063.16</span></li>
+            <li><span>Unclear items</span><span class="num">R4 420.11</span></li>
+            <li><span>Medical, pharmacy &amp; therapy (outside medical aid)</span><span class="num">R3 518.64</span></li>
+            <li><span>Groceries / food</span><span class="num">R2 708.02</span></li>
+            <li><span>Pets</span><span class="num">R2 534.19</span></li>
+            <li><span>Clothing, sport &amp; personal care</span><span class="num">R1 459.67</span></li>
+            <li><span>Petrol</span><span class="num">R1 070.15</span></li>
+            <li><span>Household &amp; shopping</span><span class="num">R1 027.68</span></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- HOW PYF, DAM & SAFETY NET WORK -->
+    <section id="pyf-dam" class="section" aria-label="Pay Yourself First, Dam and Safety Net">
+      <div class="section-head">
+        <h2 class="section-title">Pay Yourself First, the Dam &amp; Safety Net</h2>
+        <span class="section-sub">How Money Reset avoids double counting</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Pay Yourself First <span class="chip chip-pct">10%</span></h3>
+          <p>
+            In Money Reset, Pay Yourself First is the <strong>10% (R11 780/m)</strong> you keep first. While your dam (emergency fund) is not yet full, this 10% is what fills it. Once the dam is full, the same 10% flows into investments. They are not two separate percentages, so we do not add a second 10%.
           </p>
         </div>
-
-        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-          <div>
-            <h3 style="font-size:16px; font-weight:700; margin-bottom:8px;">Business Operating Reserve</h3>
-            <div class="reserve-status">Status: To set</div>
-            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:14px;">
-              Under the Money Reset framework, business owners keep a <strong>separate business operating reserve</strong> alongside their personal dam to absorb uneven client revenue, software/contractor costs, and provisional tax timing.
-            </p>
-            <p style="font-size:13.5px; color:var(--ink-secondary); margin-top:10px;">
-              Business operating costs are not separated in the personal statements, so this bucket stays held here for Johnny to size once monthly fixed business overheads are confirmed.
-            </p>
-          </div>
-          <div class="cat-footnote">
-            Next step: Confirm monthly fixed business costs and multiply by 1–3 months to set your target.
-          </div>
+        <div class="info-card">
+          <h3>Safety net <span class="chip chip-pct">Same dam</span></h3>
+          <p>
+            In Money Reset, the dam <strong>is</strong> your personal safety net. It is already funded by the 10% Pay Yourself First allocation above and is not counted twice.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Business reserve <span class="chip chip-stmt">To set</span></h3>
+          <p>
+            As a business owner, a separate business operating reserve sits alongside your personal dam. It is listed as <strong>To set</strong> with no amount yet so it is not double counted here.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ASSUMPTIONS -->
-    <section id="assumptions" class="section" aria-label="Assumptions to confirm">
+    <!-- JAN-MAR PRE-MOVE SCENARIO -->
+    <section id="pre-move" class="section" aria-label="January to March pre-move scenario">
       <div class="section-head">
-        <h2>Assumptions &amp; items to confirm</h2>
-        <span class="section-sub">Working hypothesis — review before locking the 2027 plan</span>
+        <h2 class="section-title">January–March 2027 (Before the Move)</h2>
+        <span class="section-sub">Secondary transition scenario</span>
       </div>
-      <div class="card">
-        <ol class="assumptions-list">
-          <li>
-            <span class="check-num">1</span>
-            <div><strong>Payflex / PayJustNow removed (was R18,197.33/m):</strong> Removed because these payments no longer go off monthly. <em>Confirm this assumption:</em> the latest Dec card statement still showed small debits (Payflex R258 &amp; R471; PayJustNow R167.74) in case anything is still winding down or you meant another line.</div>
-          </li>
-          <li>
-            <span class="check-num">2</span>
-            <div><strong>Housing transition (Jan–Feb, Mar, Apr–Dec):</strong> Renters move out end of February 2027 (rental income R15,111.88/m avg stops after Feb). You move into the bonded house end of March 2027, so <strong>March rent (R22,500 incl. levies) is assumed still paid</strong>, creating a one-month squeeze in March. From April onward: bond only (statement avg R27,689.45/m; you estimate ~R27,500/m), no rent, no rental income.</div>
-          </li>
-          <li>
-            <span class="check-num">3</span>
-            <div><strong>Jeannine's R10,000.00/m contribution:</strong> Kept for all 12 months unless told otherwise, and flagged that it may change once rent stops after March. Subtracted from gross required income; if treated as after-tax household cash instead, Johnny's steady-state required gross is <span class="num">(after-tax needed − R10,000) / 0.70 = <strong>R188,368.08/m</strong></span> (1-month dam).</div>
-          </li>
-          <li>
-            <span class="check-num">4</span>
-            <div><strong>YouTube income updated to R1,800.00/m:</strong> Replaces the R752.98/m statement average per your instruction.</div>
-          </li>
-          <li>
-            <span class="check-num">5</span>
-            <div><strong>Nice-to-have items &amp; Entertainment cap:</strong> Entertainment is budgeted at R2,500/m (vs R5,008.53/m statement actuals). Unclear items (R4,420.11/m) and Apple &amp; subscriptions (R8,063.16/m, incl. a R5,999.99/m recurring Apple charge) sit in Nice-to-have. Click <em>Review Nice-to-Have vs Essential</em> above to inspect every merchant and reclassify anything that belongs in Essential or Business.</div>
-          </li>
-          <li>
-            <span class="check-num">6</span>
-            <div><strong>Personal Dam recalculated on post-move essentials (R29,101.23/m):</strong> Excludes the R22,500 rent that stops after March so the safety net reflects your ongoing post-move essentials, filled over 12 months (R2,425.10/m for 1-month dam; R7,275.31/m for 3-month dam).</div>
-          </li>
-          <li>
-            <span class="check-num">7</span>
-            <div><strong>Travel placeholder (R500/m), Supplements (R1,000/m) &amp; missing Dec cheque statement:</strong> Travel is a statement placeholder to be set; Supplements is counted as a health essential; cheque-account averages use 2 statement months because the Nov–Dec cheque statement was not provided.</div>
-          </li>
-          <li>
-            <span class="check-num">8</span>
-            <div><strong>SARS tax (30% of gross):</strong> Working hypothesis using your own 30% figure — <strong>not tax advice</strong>. Confirm effective rate, entity structure, and deductions with a registered tax practitioner.</div>
-          </li>
-        </ol>
+      <div class="scenario-card">
+        <p style="font-size: 13.5px; color: var(--ink-secondary); max-width: 72ch;">
+          Before moving into the bonded house at the end of March (renters leave at the end of February), rent of <strong class="num" style="color: var(--ink);">R22 500 / month</strong> is still paid on top of the bond.
+        </p>
+        <div class="scenario-metrics">
+          <div class="sc-tile">
+            <div class="lbl">Jan–Mar Cash Spending</div>
+            <div class="val num">R132 451.05</div>
+          </div>
+          <div class="sc-tile">
+            <div class="lbl">Total Needed (with Tax, Tithe &amp; PYF)</div>
+            <div class="val num">R191 351.05</div>
+          </div>
+          <div class="sc-tile rose">
+            <div class="lbl">Jan–Mar Monthly Shortfall</div>
+            <div class="val num">−R73 551.05</div>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>Updated 20 Dec 2026 · South African Rand (ZAR) · Working hypothesis, not tax advice</span>
-      <span>Plain merchant &amp; category views only · No account, card, or statement numbers</span>
+      <span>2027 Personal Budget · Working plan, not tax advice.</span>
+      <a class="hub-link" href="statements.html">See statement transactions →</a>
     </footer>
   </div>
 
-  <!-- DRILL-DOWN DRAWER -->
+  <!-- DETAIL DRAWER -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer-head">
       <div>
-        <div class="drawer-title" id="drawer-title">Details</div>
-        <div class="drawer-sub" id="drawer-sub"></div>
+        <div class="drawer-title" id="drawer-title">Line item</div>
+        <div class="drawer-sub" id="drawer-sub">Source &amp; statement comparison</div>
       </div>
-      <button class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+      <button class="drawer-close" id="drawer-close" aria-label="Close details">×</button>
     </div>
     <div class="drawer-body" id="drawer-body"></div>
   </aside>
 
   <script>
-  (function () {
-    const DATA = {"damBasis": 29101.23, "essWithRent": 51601.23, "essNoRent": 29101.23, "rent": 22500.0, "nth": 17970.62, "debt": 72824.41, "interest": 5350.53, "jeannine": 10000.0, "income": [{"id": "inc-cae", "name": "CAE", "monthly": 108334.78, "monthsActive": "Jan–Dec (all 12 months)", "activeMonths": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "tag": "Johnny's own", "note": "Primary consulting income (inward SWIFT transfers from Advisor Growth Lab).", "merchants": [{"name": "Advisor Growth Lab (inward SWIFT)", "avg": 108334.78, "months": "Sep–Oct, Oct–Nov", "tag": "Income", "note": "2-month statement average"}]}, {"id": "inc-jeannine", "name": "Jeannine (rent contribution)", "monthly": 10000.0, "monthsActive": "Jan–Dec (flagged to review after March)", "activeMonths": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "tag": "Household", "badge": "Review post-move", "note": "Kept at R10,000/m across all 12 months unless told otherwise. Flagged: may change once rent stops at the end of March 2027.", "merchants": [{"name": "Jeannine Nel (monthly contribution)", "avg": 10000.0, "months": "Monthly (updated per Johnny)", "tag": "Household", "note": "Replaces R11,000/m statement average"}]}, {"id": "inc-prixgig", "name": "Prixgig LLC", "monthly": 2463.89, "monthsActive": "Jan–Dec (all 12 months)", "activeMonths": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "tag": "Johnny's own", "note": "Inward SWIFT payment from Prixgig LLC averaged over 2 cheque months.", "merchants": [{"name": "Prixgig LLC (inward SWIFT)", "avg": 2463.89, "months": "Oct–Nov", "tag": "Income", "note": "R4,927.77 received in Oct–Nov, averaged over 2 months"}]}, {"id": "inc-youtube", "name": "YouTube", "monthly": 1800.0, "monthsActive": "Jan–Dec (all 12 months)", "activeMonths": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "tag": "Johnny's own", "badge": "Updated", "note": "Updated to R1,800.00/m average per Johnny (replaces R752.98/m statement average).", "merchants": [{"name": "YouTube AdSense (Google Ireland)", "avg": 1800.0, "months": "Monthly average (per Johnny)", "tag": "Income", "note": "Updated from R752.98/m statement average"}]}, {"id": "inc-rental", "name": "Rental (bonded house)", "monthly": 15111.88, "monthsActive": "Jan–Feb only (R0 from Mar–Dec)", "activeMonths": [0, 1], "tag": "Ends end Feb", "badge": "Jan–Feb only", "note": "Monthly tenant rent fluctuates (statement avg R15,111.88/m). Tenants move out end of Feb 2027; Johnny & Jeannine move in end of Mar 2027.", "merchants": [{"name": "PayProp monthly tenant rent", "avg": 14672.48, "months": "Sep–Oct, Oct–Nov", "tag": "Income", "note": "Fluctuates month to month; stops after Feb 2027"}, {"name": "PayProp municipal recovery", "avg": 439.4, "months": "Sep–Oct", "tag": "Income", "note": "Municipal recovery credit; stops after Feb 2027"}]}], "expenseGroups": [{"id": "grp-lifestyle", "name": "Lifestyle", "color": "#0F766E", "footnote": "Rent (R22,500/m incl. levies) runs Jan–Mar and drops to R0 from April. Entertainment is budgeted at R2,500/m (vs R5,008.53/m statement actuals). Bond kept at R27,689.45/m statement average (~R27,500 per Johnny).", "items": [{"id": "exp-bond", "name": "Bond (home loan)", "monthly": 27689.45, "bucket": "Debt", "badge": "~R27.5k est.", "note": "Statement average R27,689.45/m (Johnny calls it ~R27,500/m). Paid all 12 months; from April 2027 this is your only housing payment.", "merchants": [{"name": "FNB Home Loan (bond)", "avg": 27689.45, "months": "Sep–Oct, Oct–Nov", "tag": "Debt", "note": "Monthly home loan debit order"}]}, {"id": "exp-rent", "name": "Rent (incl. levies)", "monthly": 0.0, "janMar": 22500.0, "bucket": "Essential", "badge": "Jan–Mar only", "note": "R22,500.00/m (including levies; no separate levies line) in Jan, Feb, and Mar 2027. Drops to R0 from April 2027 once you move into the bonded house at end of March.", "merchants": [{"name": "Home / office rent (incl. levies)", "avg": 22500.0, "months": "Jan–Mar 2027 only (R0 Apr–Dec)", "tag": "Essential", "note": "Set at R22,500/m incl. levies; stops after March 2027"}]}, {"id": "exp-cars", "name": "Car loans", "monthly": 21261.03, "bucket": "Debt", "note": "Two monthly vehicle finance debit orders plus pro-rata car licence renewal.", "merchants": [{"name": "ABSA Vehicle Finance", "avg": 13848.62, "months": "Sep–Oct, Oct–Nov", "tag": "Debt", "note": "Fixed monthly vehicle debit order"}, {"name": "WesBank Vehicle Finance", "avg": 6673.26, "months": "Sep–Oct, Oct–Nov", "tag": "Debt", "note": "Fixed monthly vehicle debit order"}, {"name": "Car licence renewal", "avg": 739.15, "months": "Oct–Nov", "tag": "Essential", "note": "R1,478.30 licence renewal averaged across 2 months"}]}, {"id": "exp-groceries", "name": "Food (groceries)", "monthly": 2708.02, "bucket": "Essential", "note": "Supermarket and grocery spend only (restaurants & takeaways sit in Entertainment).", "merchants": [{"name": "Checkers", "avg": 951.72, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "3 purchases"}, {"name": "Woolworths", "avg": 921.84, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "4 purchases"}, {"name": "Spar St Helena", "avg": 536.02, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "3 purchases (cheque + card)"}, {"name": "Weskus Biltong", "avg": 166.68, "months": "Sep–Oct", "tag": "Essential", "note": "2 purchases"}, {"name": "Bekker Plaasprodukte", "avg": 86.26, "months": "Sep–Oct", "tag": "Essential", "note": "1 purchase"}, {"name": "Weskus Padstal", "avg": 34.0, "months": "Sep–Oct", "tag": "Essential", "note": "1 purchase"}, {"name": "Agterbaaier Superette", "avg": 11.5, "months": "Oct–Nov", "tag": "Essential", "note": "1 purchase"}]}, {"id": "exp-entertainment", "name": "Entertainment & dining", "monthly": 2500.0, "actualAvg": 5008.53, "bucket": "Nice-to-have", "badge": "Budgeted R2.5k", "note": "Budgeted at R2,500.00/m per Johnny (replaces R5,008.53/m statement actuals below). Review the underlying actual merchants below to see what made up the R5,008.53/m average.", "merchants": [{"name": "Black Friday card spend", "avg": 666.67, "months": "Nov–Dec", "tag": "Nice-to-have", "note": "R2,000 once in Nov–Dec (3-month card avg)"}, {"name": "Entertainment card transfers", "avg": 600.0, "months": "Nov–Dec", "tag": "Nice-to-have", "note": "R1,800 across 2 items in Nov–Dec"}, {"name": "Whale's Tail", "avg": 507.5, "months": "Sep–Oct, Oct–Nov", "tag": "Nice-to-have", "note": "3 visits"}, {"name": "San Luis Spur", "avg": 407.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "2 visits"}, {"name": "McDonald's Westcoast", "avg": 327.3, "months": "Sep–Oct, Oct–Nov", "tag": "Nice-to-have", "note": "4 visits"}, {"name": "Cathy's Kitchen", "avg": 313.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "2 visits"}, {"name": "Simply Asia", "avg": 248.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "3 visits"}, {"name": "KFC", "avg": 241.4, "months": "Sep–Oct, Oct–Nov", "tag": "Nice-to-have", "note": "2 visits"}, {"name": "Rocxi Beach", "avg": 202.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Kapstadt Brauhaus", "avg": 190.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Mugg & Bean", "avg": 187.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Soverby Lapa", "avg": 170.33, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit (card)"}, {"name": "Cafe Lisboa", "avg": 157.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "2 visits"}, {"name": "Stella Bruw", "avg": 150.0, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Wimpy", "avg": 135.0, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Charlie's Brewhouse", "avg": 125.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Picapizza", "avg": 87.33, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit (card)"}, {"name": "Port Owen Cafe", "avg": 72.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "H2Owen", "avg": 71.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Seattle Coffee", "avg": 48.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Cake Princess", "avg": 37.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Chateau Gateaux", "avg": 36.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit"}, {"name": "Oupie Pancakes", "avg": 25.0, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "1 visit"}]}, {"id": "exp-phone", "name": "Phone (data & airtime)", "monthly": 1447.67, "bucket": "Essential", "note": "Monthly FNB Connect mobile debit orders plus ad-hoc airtime & data top-ups.", "merchants": [{"name": "FNB Connect (monthly mobile plans)", "avg": 1165.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "3 recurring mobile contracts (R879 + R187 + R99)"}, {"name": "Airtime & data top-ups", "avg": 282.67, "months": "Sep–Oct, Nov–Dec", "tag": "Essential", "note": "3 top-ups across 3 card months"}]}, {"id": "exp-internet", "name": "Internet", "monthly": 1319.0, "bucket": "Essential", "note": "Fixed monthly fibre internet debit order.", "merchants": [{"name": "Web Africa (fibre internet)", "avg": 1319.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "Fixed monthly debit order"}]}, {"id": "exp-petrol", "name": "Petrol & transport", "monthly": 1070.15, "bucket": "Essential", "note": "Fuel, EV charging, and local Uber trips.", "merchants": [{"name": "Engen (fuel)", "avg": 515.32, "months": "Oct–Nov", "tag": "Essential", "note": "1 fill-up (R1,030.63 over 2 months)"}, {"name": "GridCars (EV charging)", "avg": 500.33, "months": "Sep–Oct, Nov–Dec", "tag": "Essential", "note": "2 charging top-ups across 3 card months"}, {"name": "Uber", "avg": 54.5, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "2 trips"}]}, {"id": "exp-electricity", "name": "Electricity", "monthly": 750.0, "bucket": "Essential", "note": "Prepaid electricity purchases.", "merchants": [{"name": "Prepaid electricity", "avg": 750.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "5 prepaid top-ups across 2 months"}]}]}, {"id": "grp-debt", "name": "Debt & Interest", "color": "#334155", "footnote": "Payflex / PayJustNow (was R18,197.33/m) removed from the 2027 budget per Johnny. Bond (R27,689.45) and Car loans (R21,261.03) sit under Lifestyle, bringing total monthly debt payments + interest to R78,174.94.", "items": [{"id": "exp-palomino", "name": "Palomino (personal loan)", "monthly": 14675.0, "bucket": "Debt", "note": "Monthly personal loan repayments (Palomino).", "merchants": [{"name": "Palomino personal loan", "avg": 14675.0, "months": "Sep–Oct, Oct–Nov", "tag": "Debt", "note": "R14,800 in Sep–Oct, R14,550 in Oct–Nov"}]}, {"id": "exp-revolving", "name": "Revolving credit", "monthly": 9198.93, "bucket": "Debt", "note": "Fixed monthly revolving credit debit order.", "merchants": [{"name": "FNB Revolving Credit", "avg": 9198.93, "months": "Sep–Oct, Oct–Nov", "tag": "Debt", "note": "Fixed monthly debit order"}]}, {"id": "exp-od-int", "name": "Overdraft interest", "monthly": 2980.45, "bucket": "Interest", "note": "Monthly interest cost on the cheque account overdraft facility.", "merchants": [{"name": "Overdraft interest (cheque account)", "avg": 2980.45, "months": "Sep–Oct, Oct–Nov", "tag": "Interest", "note": "2-month statement average"}]}, {"id": "exp-cc-int", "name": "Credit card interest", "monthly": 2370.08, "bucket": "Interest", "note": "Monthly interest cost on the credit card balance.", "merchants": [{"name": "Credit card interest", "avg": 2370.08, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Interest", "note": "3-month card average"}]}, {"id": "exp-payflex-removed", "name": "Payflex / PayJustNow", "monthly": 0.0, "bucket": "Removed", "badge": "Removed", "note": "Removed from the 2027 forward budget per Johnny (was R18,197.33/m). Confirm assumption: the latest Dec card statement still showed small debits (Payflex R258 & R471; PayJustNow R167.74).", "merchants": [{"name": "PayJustNow (removed — historical avg)", "avg": 15222.25, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Removed", "note": "Excluded from 2027 budget (R167.74 appeared in Nov–Dec)"}, {"name": "Payflex (removed — historical avg)", "avg": 2975.08, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Removed", "note": "Excluded from 2027 budget (R258 & R471 appeared in Nov–Dec)"}]}]}, {"id": "grp-household", "name": "Household & Other", "color": "#0284C7", "footnote": "Separate Levies line removed (included in Rent through March). Supplements (R1,000/m) counted as a health essential. Unclear items, clothing, household shopping, and travel are currently classed as Nice-to-have — click any item to review.", "items": [{"id": "exp-unclear", "name": "Unclear items", "monthly": 4420.11, "bucket": "Nice-to-have", "badge": "To confirm", "note": "Kept inside Nice-to-have so expenses are not understated. Several items may be one-offs (e.g. coaching/courses) or belong in Essential — review each merchant below.", "merchants": [{"name": "Paystack payment (likely coaching)", "avg": 2499.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R4,999 once — confirm if one-off coaching fee"}, {"name": "Payfast · Alcohol Breathalyser", "avg": 699.67, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R2,099 once on card (3-month avg)"}, {"name": "Marisa Peer (online course / coaching)", "avg": 409.26, "months": "Nov–Dec", "tag": "Nice-to-have", "note": "R1,227.79 once on card"}, {"name": "Payment to an individual", "avg": 300.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "R900 once on card"}, {"name": "De Jagers Vredenburg", "avg": 139.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R279 once"}, {"name": "Wclub (membership?)", "avg": 100.0, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R300 once on card"}, {"name": "AE Stoneridge", "avg": 71.58, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R143.16 once (groceries?)"}, {"name": "Secret Pantry", "avg": 62.5, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R125 once"}, {"name": "Poster Boy Document (printing)", "avg": 59.88, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R119.76 once"}, {"name": "Brights Langebaan (hardware)", "avg": 35.73, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "R71.45 once"}, {"name": "TS Tobacconist", "avg": 32.5, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "R65 once"}, {"name": "Plaasmol", "avg": 10.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "R20 once"}]}, {"id": "exp-medical", "name": "Medical, pharmacy & therapy", "monthly": 3518.64, "bucket": "Essential", "note": "Out-of-pocket pharmacy, Dis-Chem, and therapy costs.", "merchants": [{"name": "Dis-Chem Pharmacy", "avg": 1606.88, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "7 visits across cheque & card"}, {"name": "Therapy", "avg": 1237.5, "months": "Oct–Nov", "tag": "Essential", "note": "R2,475 in Oct–Nov (2-month avg)"}, {"name": "De Agterbaai Pharmacy", "avg": 674.25, "months": "Oct–Nov", "tag": "Essential", "note": "R1,348.50 in Oct–Nov"}]}, {"id": "exp-pets", "name": "Pets (food, vet & insurance)", "monthly": 2534.19, "bucket": "Essential", "note": "Pet food, vet visits, and MediPet pet insurance (net of a R1,516 claim refund in Oct–Nov).", "merchants": [{"name": "Langebaan Animal Hospital (vet)", "avg": 908.0, "months": "Oct–Nov", "tag": "Essential", "note": "R1,816 vet bill"}, {"name": "MediPet pet insurance (net of refund)", "avg": 783.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "R1,541/m premium less R1,516 claim refund"}, {"name": "Petshop Science", "avg": 778.69, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "4 purchases"}, {"name": "Absolute Pets", "avg": 64.5, "months": "Oct–Nov", "tag": "Essential", "note": "1 purchase"}]}, {"id": "exp-clothing", "name": "Clothing, sport & personal care", "monthly": 1459.67, "bucket": "Nice-to-have", "note": "Sports club/gear, spa, clothing, shoes, and barber.", "merchants": [{"name": "Shelly Point Sports", "avg": 550.0, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Nice-to-have", "note": "5 visits across cheque & card"}, {"name": "Chiang Mai Thai Spa", "avg": 350.0, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R700 once"}, {"name": "Shoes purchase", "avg": 333.33, "months": "Nov–Dec", "tag": "Nice-to-have", "note": "R1,000 once on card"}, {"name": "Sportscene", "avg": 166.33, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R499 once on card"}, {"name": "Headlines Barber", "avg": 60.0, "months": "Sep–Oct", "tag": "Nice-to-have", "note": "R120 once"}]}, {"id": "exp-shopping", "name": "Household & shopping", "monthly": 1027.68, "bucket": "Nice-to-have", "note": "Books, homeware, and general retail shopping.", "merchants": [{"name": "Bargain Books", "avg": 482.0, "months": "Sep–Oct, Oct–Nov", "tag": "Nice-to-have", "note": "4 purchases"}, {"name": "Woolworths Home (Laguna Mall)", "avg": 334.93, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 purchase"}, {"name": "Home Focus", "avg": 136.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "2 purchases"}, {"name": "Game", "avg": 74.75, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "1 purchase"}]}, {"id": "exp-supplements", "name": "Supplements", "monthly": 1000.0, "bucket": "Essential", "badge": "Budgeted", "note": "Added at R1,000/m per Johnny and counted as a health essential.", "merchants": [{"name": "Monthly health supplements budget", "avg": 1000.0, "months": "Monthly (per Johnny)", "tag": "Essential", "note": "Budgeted health essential"}]}, {"id": "exp-travel", "name": "Travel & accommodation", "monthly": 500.0, "bucket": "Nice-to-have", "badge": "Placeholder", "note": "Statement placeholder (R4,500 accommodation less R3,000 refund across 3 card months). Set your own 2027 travel target.", "merchants": [{"name": "Accommodation (net of refund)", "avg": 500.0, "months": "Oct–Nov", "tag": "Nice-to-have", "note": "R4,500 out less R3,000 credit = R1,500 over 3 months"}]}, {"id": "exp-bankfees", "name": "Bank fees", "monthly": 396.97, "bucket": "Essential", "note": "Cheque account and credit card banking fees (net of reversed unpaid fee).", "merchants": [{"name": "Cheque account bank fees", "avg": 380.8, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "Monthly account & transaction fees"}, {"name": "Credit card fees", "avg": 16.17, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Essential", "note": "Card service fees"}]}]}, {"id": "grp-insurance", "name": "Insurance", "color": "#1D4ED8", "footnote": "Essential health and life protection debit orders.", "items": [{"id": "exp-medaid", "name": "Medical aid", "monthly": 8675.0, "bucket": "Essential", "note": "Fixed monthly medical aid contribution.", "merchants": [{"name": "Discovery Medical Aid", "avg": 8675.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "Fixed monthly debit order"}]}, {"id": "exp-life", "name": "Life insurance", "monthly": 3326.59, "bucket": "Essential", "note": "Fixed monthly life insurance premium.", "merchants": [{"name": "BrightRock Life Insurance", "avg": 3326.59, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "Fixed monthly debit order"}]}]}, {"id": "grp-misc", "name": "Misc", "color": "#6D28D9", "footnote": "Apple & subscriptions is currently classed under Nice-to-have — click to inspect the R5,999.99/m recurring Apple charge and Float.", "items": [{"id": "exp-apple", "name": "Apple & subscriptions", "monthly": 8063.16, "bucket": "Nice-to-have", "badge": "Check R6k/m", "note": "Dominated by a R5,999.99/m recurring Apple.com/Bill charge on the 12th of every month, plus Float, smaller Apple app subscriptions, and Netflix.", "merchants": [{"name": "Apple.com/Bill (R5,999.99 recurring)", "avg": 5999.99, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Nice-to-have", "note": "Debited on the 12th every month — confirm if business/essential software"}, {"name": "Apple.com/Bill (smaller apps & services)", "avg": 917.27, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Nice-to-have", "note": "16 smaller Apple charges across 3 months"}, {"name": "Float (instalment / subscription)", "avg": 766.67, "months": "Oct–Nov, Nov–Dec", "tag": "Nice-to-have", "note": "R1,150 in Oct–Nov & Nov–Dec (3-month card avg)"}, {"name": "Netflix", "avg": 229.0, "months": "Sep–Oct, Oct–Nov", "tag": "Nice-to-have", "note": "Fixed monthly streaming subscription"}, {"name": "Card recurring micro-charges ('Bill')", "avg": 150.23, "months": "Sep–Oct, Oct–Nov, Nov–Dec", "tag": "Nice-to-have", "note": "19 small recurring card billings"}]}, {"id": "exp-tithe", "name": "Tithe", "monthly": 2030.0, "bucket": "Essential", "note": "Regular church giving and tithe transfers.", "merchants": [{"name": "Tithe & offering transfers", "avg": 905.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "3 direct transfers"}, {"name": "Tithe (investment allocation)", "avg": 650.0, "months": "Oct–Nov", "tag": "Essential", "note": "R1,300 in Oct–Nov"}, {"name": "Scheduled church / tithe giving", "avg": 475.0, "months": "Sep–Oct, Oct–Nov", "tag": "Essential", "note": "Recurring monthly scheduled payments"}]}]}, {"id": "grp-maint", "name": "Maintenance", "color": "#71717A", "footnote": "Home maintenance placeholder from statements; expect upkeep once living in the bonded house.", "items": [{"id": "exp-maint", "name": "Home maintenance", "monthly": 325.0, "bucket": "Essential", "note": "Plumbing repair averaged over 2 cheque months.", "merchants": [{"name": "Plumbing maintenance", "avg": 325.0, "months": "Oct–Nov", "tag": "Essential", "note": "R650 once in Oct–Nov"}]}]}]};
-    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    let currentScenario = "dam1"; // dam1 | dam3
-    let currentWfPhase = "steady"; // steady | janmar
-    let currentMobileMonth = 0; // 0..11 or 12 for Annual
-
-    const fmtR = (n) => {
-      const neg = n < 0;
-      const abs = Math.abs(n);
-      const s = abs.toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/\u00a0/g, ",");
-      // Ensure standard comma thousands + dot decimals cleanly across browsers
-      const parts = abs.toFixed(2).split(".");
-      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      return (neg ? "−R" : "R") + parts.join(".");
+    const ITEMS = {
+      "inc-chris": {
+        title: "Chris",
+        group: "Income",
+        budget: "R106 000.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Primary monthly income used for the forward 2027 budget."
+      },
+      "inc-jeannine": {
+        title: "Jeannine",
+        group: "Income",
+        budget: "R10 000.00",
+        statement: "Budget figure",
+        tag: "Household contribution",
+        note: "Included in the R117 800 household income. If treated as already after tax, SARS tax (30% on Chris + YouTube = R107 800) drops from R35 340 to R32 340, reducing the monthly shortfall from R51 051.05 to R48 051.05."
+      },
+      "inc-youtube": {
+        title: "YouTube",
+        group: "Income",
+        budget: "R1 800.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Monthly YouTube income included in the R117 800 total."
+      },
+      "exp-bond": {
+        title: "Bond (after the move)",
+        group: "Lifestyle",
+        budget: "R27 689.45",
+        statement: "R27 689.45",
+        tag: "From bank statements",
+        note: "Average of the two Fusion statement months. Earlier rough estimate was around R27 500. From April onward this replaces the combined rent + bond period (Jan–Mar adds R22 500 rent on top)."
+      },
+      "exp-car-absa": {
+        title: "Car — Absa",
+        group: "Lifestyle",
+        budget: "R13 848.62",
+        statement: "R13 848.62",
+        tag: "From bank statements",
+        note: "Matches the monthly statement debit order labelled \"ABSA Vf\"."
+      },
+      "exp-car-wesbank": {
+        title: "FNB / WesBank car loan",
+        group: "Lifestyle",
+        budget: "R6 673.26",
+        statement: "R6 673.26",
+        tag: "From bank statements",
+        note: "Matches the monthly internal \"WesBank\" debit order on the statements."
+      },
+      "exp-electricity": {
+        title: "Electricity",
+        group: "Lifestyle",
+        budget: "R350.00",
+        statement: "R750.00 avg",
+        tag: "Lower than statement avg",
+        note: "Your forward budget is R350/m. Recent bank statements averaged R750/m (R400/m higher than budgeted)."
+      },
+      "exp-phone": {
+        title: "Phone",
+        group: "Lifestyle",
+        budget: "R99.00",
+        statement: "~R1 448.00 avg",
+        tag: "Lower than statement avg",
+        note: "Your forward budget is R99/m. Recent bank statements averaged about R1 448/m — worth confirming the new plan brings this down to R99."
+      },
+      "exp-internet": {
+        title: "Home Internet",
+        group: "Lifestyle",
+        budget: "R1 450.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Forward monthly allowance for home fibre / internet."
+      },
+      "exp-entertainment": {
+        title: "Entertainment",
+        group: "Lifestyle",
+        budget: "R2 500.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Forward monthly entertainment cap."
+      },
+      "exp-supplements": {
+        title: "Supplements",
+        group: "Lifestyle",
+        budget: "R1 500.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Forward monthly supplements allowance."
+      },
+      "exp-life": {
+        title: "Life insurance",
+        group: "Insurance",
+        budget: "R3 326.59",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Monthly life insurance premium."
+      },
+      "exp-medaid": {
+        title: "Medical aid",
+        group: "Insurance",
+        budget: "R9 363.00",
+        statement: "R8 675.00",
+        tag: "Higher than statement",
+        note: "Your forward budget is R9 363/m vs R8 675/m on recent statements (R688/m higher, reflecting the updated rate)."
+      },
+      "exp-cc": {
+        title: "Credit card repayment",
+        group: "Debt",
+        budget: "R8 000.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Planned monthly credit card repayment. Credit card interest (R2 159.77) and the card fee (R12.00) are accounted for in Interest & Bank Charges."
+      },
+      "exp-revolving": {
+        title: "Revolving credit",
+        group: "Debt",
+        budget: "R11 500.00",
+        statement: "R9 198.93",
+        tag: "Higher than statement",
+        note: "Your forward budget is R11 500/m vs R9 198.93/m on recent statements (R2 301.07/m higher)."
+      },
+      "exp-palomino": {
+        title: "Palomino",
+        group: "Debt",
+        budget: "R14 800.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Planned monthly Palomino repayment."
+      },
+      "int-overdraft": {
+        title: "Overdraft interest",
+        group: "Interest & Bank Charges",
+        budget: "R2 989.36",
+        statement: "19 Dec 2026",
+        tag: "From bank statements",
+        note: "Overdraft interest charged on 19 Dec 2026 on the Fusion account, included in the monthly cash spending total."
+      },
+      "int-cc": {
+        title: "Credit card interest",
+        group: "Interest & Bank Charges",
+        budget: "R2 159.77",
+        statement: "17 Dec 2026",
+        tag: "From bank statements",
+        note: "Credit card interest charged on 17 Dec 2026, included in the monthly cash spending total."
+      },
+      "fee-account": {
+        title: "Monthly account fee",
+        group: "Interest & Bank Charges",
+        budget: "R655.00",
+        statement: "19 Dec 2026",
+        tag: "From bank statements",
+        note: "Monthly account fee charged on 19 Dec 2026. It was covered the same day by a sweeping transfer in from another account, but it is still a real monthly cost."
+      },
+      "fee-credit": {
+        title: "Monthly credit fee",
+        group: "Interest & Bank Charges",
+        budget: "R35.00",
+        statement: "19 Dec 2026",
+        tag: "From bank statements",
+        note: "Monthly credit facility fee charged on 19 Dec 2026."
+      },
+      "fee-cc": {
+        title: "Credit card fee",
+        group: "Interest & Bank Charges",
+        budget: "R12.00",
+        statement: "11 Dec 2026",
+        tag: "From bank statements",
+        note: "Monthly credit card fee charged on 11 Dec 2026."
+      },
+      "alloc-tax": {
+        title: "SARS tax (30%)",
+        group: "Allocations & Misc",
+        budget: "R35 340.00",
+        statement: "30% of R117 800",
+        tag: "Percentage rule",
+        note: "Calculated at 30% of total R117 800 income. If SARS tax applies only to Johnny's own income (Chris R106 000 + YouTube R1 800 = R107 800) and Jeannine's R10 000 is already after tax, tax is R32 340/m and the shortfall becomes R48 051.05/m."
+      },
+      "alloc-tithe": {
+        title: "Tithe (10%)",
+        group: "Allocations & Misc",
+        budget: "R11 780.00",
+        statement: "10% of R117 800",
+        tag: "Percentage rule",
+        note: "10% of monthly income."
+      },
+      "alloc-pyf": {
+        title: "Pay Yourself First (10%)",
+        group: "Allocations & Misc",
+        budget: "R11 780.00",
+        statement: "10% of R117 800",
+        tag: "Money Reset · Dam first",
+        note: "In Money Reset, Pay Yourself First is the 10% you keep first. While the dam (emergency fund) is not yet full, this 10% fills the dam. Once full, the same 10% goes to investments. Without PYF, total needed is R157 071.05 (short R39 271.05/m)."
+      },
+      "alloc-safety": {
+        title: "Safety net (personal dam)",
+        group: "Allocations & Misc",
+        budget: "Covered by PYF",
+        statement: "Not double counted",
+        tag: "Money Reset",
+        note: "In Money Reset, the dam IS your personal safety net. It is funded by the 10% Pay Yourself First line above rather than a second percentage."
+      },
+      "alloc-biz-reserve": {
+        title: "Business operating reserve",
+        group: "Allocations & Misc",
+        budget: "To set",
+        statement: "Not in personal total",
+        tag: "Separate business buffer",
+        note: "For a business owner, a separate business operating reserve sits outside the personal dam. No amount is set here yet, so it is not double counted in personal totals."
+      },
+      "exp-travel": {
+        title: "Travel",
+        group: "Allocations & Misc",
+        budget: "R2 500.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Monthly travel allocation (included in the R109 951.05 cash spending total)."
+      },
+      "exp-mensgroup": {
+        title: "Men's group fee",
+        group: "Allocations & Misc",
+        budget: "R500.00",
+        statement: "Budget figure",
+        tag: "Your budget figure",
+        note: "Monthly men's group fee (included in the R109 951.05 cash spending total)."
+      }
     };
-    const fmtShort = (n) => {
-      const neg = n < 0;
-      const abs = Math.round(Math.abs(n));
-      const s = String(abs).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      return (neg ? "−R" : "R") + s;
-    };
 
-    function damFill() {
-      return currentScenario === "dam3" ? (DATA.damBasis * 3) / 12 : DATA.damBasis / 12;
-    }
-
-    function calcMonth(mIdx) {
-      const hasRent = mIdx < 3; // Jan, Feb, Mar
-      const hasRentalInc = mIdx < 2; // Jan, Feb
-      const incCae = 108334.78;
-      const incRental = hasRentalInc ? 15111.88 : 0;
-      const incJeannine = DATA.jeannine;
-      const incPrixgig = 2463.89;
-      const incYoutube = 1800.00;
-      const incJohnny = incCae + incRental + incPrixgig + incYoutube;
-      const incHH = incJohnny + incJeannine;
-
-      const rent = hasRent ? DATA.rent : 0;
-      const essOther = DATA.essNoRent;
-      const ess = rent + essOther;
-      const nth = DATA.nth;
-      const debt = DATA.debt;
-      const interest = DATA.interest;
-      const expTotal = ess + nth + debt + interest;
-
-      const dam = damFill();
-      const beforePyf = expTotal + dam;
-      const afterTax = beforePyf / 0.90;
-      const pyf = afterTax - beforePyf;
-      const reqHH = afterTax / 0.70;
-      const tax = reqHH - afterTax;
-      const reqJohnny = reqHH - DATA.jeannine;
-      const reqJohnnyAlt = (afterTax - DATA.jeannine) / 0.70;
-      const gap = incHH - reqHH; // negative when shortfall
-
-      return {
-        mIdx, hasRent, hasRentalInc,
-        incCae, incRental, incJeannine, incPrixgig, incYoutube, incJohnny, incHH,
-        rent, essOther, ess, nth, debt, interest, expTotal,
-        dam, beforePyf, pyf, afterTax, tax, reqHH, reqJohnny, reqJohnnyAlt, gap
-      };
-    }
-
-    function allMonths() {
-      return MONTHS.map((_, i) => calcMonth(i));
-    }
-
-    function sumMonths(ms) {
-      const keys = ["incCae","incRental","incJeannine","incPrixgig","incYoutube","incJohnny","incHH","rent","essOther","ess","nth","debt","interest","expTotal","dam","beforePyf","pyf","afterTax","tax","reqHH","reqJohnny","reqJohnnyAlt","gap"];
-      const tot = {};
-      keys.forEach(k => tot[k] = ms.reduce((a, m) => a + m[k], 0));
-      return tot;
-    }
-
-    function badgeClass(tag) {
-      if (tag === "Essential") return "badge-accent";
-      if (tag === "Nice-to-have") return "badge-warm";
-      if (tag === "Debt") return "badge-muted";
-      if (tag === "Interest") return "badge-rose";
-      if (tag === "Removed") return "badge-muted";
-      return "badge-blue";
-    }
-
-    function renderOverview() {
-      const ms = allMonths();
-      const ann = sumMonths(ms);
-      const janFeb = ms[0];
-      const mar = ms[2];
-      const steady = ms[3];
-
-      document.getElementById("hero-johnny-steady").textContent = fmtR(steady.reqJohnny);
-      document.getElementById("hero-johnny-annual").textContent = fmtR(ann.reqJohnny);
-      document.getElementById("hero-johnny-avg").textContent = fmtR(ann.reqJohnny / 12) + "/m";
-      document.getElementById("hero-hh-steady").textContent = fmtR(steady.reqHH) + " / m";
-      document.getElementById("hero-hh-annual").textContent = fmtR(ann.reqHH);
-      document.getElementById("hero-hh-avg").textContent = fmtR(ann.reqHH / 12) + "/m";
-      document.getElementById("hero-johnny-alt").textContent = fmtR(steady.reqJohnnyAlt) + "/m";
-
-      document.getElementById("hero-gap-steady").textContent = fmtR(Math.abs(steady.gap));
-      document.getElementById("hero-gap-annual").textContent = fmtR(Math.abs(ann.gap));
-      document.getElementById("hero-gap-avg").textContent = fmtR(Math.abs(ann.gap) / 12) + "/m";
-      document.getElementById("hero-gap-mar").textContent = fmtR(Math.abs(mar.gap));
-
-      document.getElementById("p1-req").textContent = fmtR(janFeb.reqJohnny);
-      document.getElementById("p1-gap").textContent = fmtR(janFeb.gap);
-      document.getElementById("p2-req").textContent = fmtR(mar.reqJohnny);
-      document.getElementById("p2-gap").textContent = fmtR(mar.gap);
-      document.getElementById("p3-req").textContent = fmtR(steady.reqJohnny);
-      document.getElementById("p3-gap").textContent = fmtR(steady.gap);
-    }
-
-    function renderWaterfall() {
-      const ms = allMonths();
-      const ann = sumMonths(ms);
-      const m = currentWfPhase === "steady" ? ms[3] : ms[0];
-      const is3 = currentScenario === "dam3";
-      const phaseLabel = currentWfPhase === "steady" ? "Steady-state (Apr–Dec)" : "Transition (Jan–Mar, incl. rent)";
-
-      document.getElementById("wf-subtitle").textContent =
-        `${phaseLabel} · ${is3 ? "3-month" : "1-month"} post-move dam · Click any row to inspect`;
-      document.getElementById("wf-ess-desc").textContent = currentWfPhase === "steady"
-        ? "Medical aid, medical/therapy, life insurance, groceries, pets, tithe, phone, internet, petrol, supplements, electricity, bank fees, maintenance (no rent Apr–Dec)"
-        : "Rent (R22,500 incl. levies) + medical aid, medical/therapy, life insurance, groceries, pets, tithe, phone, internet, petrol, supplements, electricity, bank fees, maintenance";
-
-      document.getElementById("wf-ess").textContent = fmtR(m.ess);
-      document.getElementById("wf-nth").textContent = fmtR(m.nth);
-      document.getElementById("wf-debt").textContent = fmtR(m.debt);
-      document.getElementById("wf-int").textContent = fmtR(m.interest);
-      document.getElementById("wf-exp-total").textContent = fmtR(m.expTotal);
-
-      document.getElementById("wf-dam-label").textContent = is3
-        ? "+ Dam fill (3-month post-move dam over 12 months)"
-        : "+ Dam fill (1-month post-move dam over 12 months)";
-      document.getElementById("wf-dam-desc").textContent = is3
-        ? "Builds R87,303.69 safety net across 12 months (3× post-move essentials)"
-        : "Builds R29,101.23 safety net across 12 months (post-move essentials excl. rent)";
-      document.getElementById("wf-dam").textContent = fmtR(m.dam);
-      document.getElementById("wf-before-pyf").textContent = fmtR(m.beforePyf);
-      document.getElementById("wf-pyf").textContent = fmtR(m.pyf);
-      document.getElementById("wf-after-tax").textContent = fmtR(m.afterTax);
-      document.getElementById("wf-tax").textContent = fmtR(m.tax);
-      document.getElementById("wf-hh").textContent = fmtR(m.reqHH);
-      document.getElementById("wf-johnny").textContent = fmtR(m.reqJohnny);
-      document.getElementById("wf-johnny-sub").textContent =
-        `${phaseLabel} · 2027 annual total ${fmtR(ann.reqJohnny)} (avg ${fmtR(ann.reqJohnny/12)}/m)`;
-
-      const pEss = (m.ess / m.reqHH) * 100;
-      const pNth = (m.nth / m.reqHH) * 100;
-      const pDebt = ((m.debt + m.interest) / m.reqHH) * 100;
-      const pSave = ((m.dam + m.pyf) / m.reqHH) * 100;
-      const pTax = (m.tax / m.reqHH) * 100;
-
-      document.getElementById("seg-ess").style.width = pEss.toFixed(2) + "%";
-      document.getElementById("seg-nth").style.width = pNth.toFixed(2) + "%";
-      document.getElementById("seg-debt").style.width = pDebt.toFixed(2) + "%";
-      document.getElementById("seg-save").style.width = pSave.toFixed(2) + "%";
-      document.getElementById("seg-tax").style.width = pTax.toFixed(2) + "%";
-
-      document.getElementById("leg-ess").textContent = pEss.toFixed(1) + "%";
-      document.getElementById("leg-nth").textContent = pNth.toFixed(1) + "%";
-      document.getElementById("leg-debt").textContent = pDebt.toFixed(1) + "%";
-      document.getElementById("leg-save").textContent = pSave.toFixed(1) + "%";
-      document.getElementById("leg-tax").textContent = pTax.toFixed(1) + "%";
-    }
-
-    function renderIncome() {
-      const steadyHH = 122598.67;
-      const el = document.getElementById("income-list");
-      el.innerHTML = DATA.income.map(inc => {
-        const isRental = inc.id === "inc-rental";
-        const pct = isRental ? (inc.monthly / 137710.55) * 100 : (inc.monthly / steadyHH) * 100;
-        const badgeHtml = inc.badge ? `<span class="badge ${isRental ? 'badge-warm' : 'badge-accent'}">${inc.badge}</span>` : "";
-        return `
-          <div class="bar-item clickable" tabindex="0" data-drawer="inc:${inc.id}">
-            <div class="bar-item-head">
-              <span class="bar-label">${inc.name} ${badgeHtml}</span>
-              <span class="bar-val num">${fmtR(inc.monthly)} <span style="font-weight:400;color:var(--ink-muted);font-size:12px;">${isRental ? "Jan–Feb" : "/ m"}</span><span class="chev">›</span></span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(pct, 1.5).toFixed(1)}%; background:${isRental ? '#D97706' : '#0F766E'};"></div></div>
-            <div class="bar-meta">${inc.monthsActive} · ${isRental ? "Stops after Feb 2027" : pct.toFixed(1) + "% of steady-state household income"}</div>
-          </div>`;
-      }).join("");
-    }
-
-    function renderExpenses() {
-      const steadyTotal = 125246.79;
-      const el = document.getElementById("expense-grid");
-      el.innerHTML = DATA.expenseGroups.map(g => {
-        const gTot = g.items.reduce((a, it) => a + it.monthly, 0);
-        const pct = (gTot / steadyTotal) * 100;
-        const rows = g.items.map(it => {
-          const isRem = it.bucket === "Removed";
-          const isRent = it.id === "exp-rent";
-          const amtText = isRent ? "R0.00 (R22.5k Jan–Mar)" : (isRem ? "R0.00" : fmtR(it.monthly));
-          const bHtml = it.badge ? `<span class="badge ${isRem ? 'badge-muted' : (it.bucket === 'Nice-to-have' ? 'badge-warm' : 'badge-accent')}">${it.badge}</span>` : "";
-          const tagHtml = !isRem ? `<span class="badge ${badgeClass(it.bucket)}" style="font-size:10px;padding:1px 6px;">${it.bucket}</span>` : "";
-          return `
-            <li class="line-row clickable ${isRem ? 'removed' : ''}" tabindex="0" data-drawer="exp:${it.id}">
-              <span class="line-name">${it.name} ${bHtml} ${tagHtml}</span>
-              <span class="line-amt num">${amtText}<span class="chev">›</span></span>
-            </li>`;
-        }).join("");
-        return `
-          <article class="cat-card">
-            <div class="cat-head clickable" tabindex="0" data-drawer="grp:${g.id}">
-              <h3 class="cat-name">${g.name} <span class="chev">›</span></h3>
-              <span class="cat-total num">${fmtR(gTot)}</span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${Math.max(pct, 1).toFixed(1)}%; background:${g.color};"></div></div>
-            <div class="cat-pct">${pct.toFixed(1)}% of steady-state monthly expenses</div>
-            <ul class="line-list">${rows}</ul>
-            <div class="cat-footnote">${g.footnote}</div>
-          </article>`;
-      }).join("");
-    }
-
-    function renderMonthlyBudget() {
-      const ms = allMonths();
-      const ann = sumMonths(ms);
-      const is3 = currentScenario === "dam3";
-      document.getElementById("budget-sub").textContent =
-        `${is3 ? "3-month" : "1-month"} post-move dam fill · Click any row to inspect underlying merchants`;
-
-      const rowSpecs = [
-        { type: "sec", label: "Income" },
-        { label: "CAE", key: "incCae", drawer: "inc:inc-cae" },
-        { label: "Rental (Jan–Feb only)", key: "incRental", drawer: "inc:inc-rental" },
-        { label: "Jeannine (contribution)", key: "incJeannine", drawer: "inc:inc-jeannine" },
-        { label: "Prixgig LLC", key: "incPrixgig", drawer: "inc:inc-prixgig" },
-        { label: "YouTube", key: "incYoutube", drawer: "inc:inc-youtube" },
-        { type: "sub", label: "Total Household Income", key: "incHH", drawer: "income-all" },
-
-        { type: "sec", label: "Expenses (before savings & tax)" },
-        { label: "Rent (Jan–Mar only)", key: "rent", drawer: "exp:exp-rent" },
-        { label: "Other Essential Living", key: "essOther", drawer: "bucket-essential" },
-        { label: "Nice-to-Have Spending", key: "nth", drawer: "bucket-nth" },
-        { label: "Debt Payments (Bond, Cars, Loans)", key: "debt", drawer: "bucket-debt" },
-        { label: "Debt Interest (OD & Card)", key: "interest", drawer: "bucket-interest" },
-        { type: "sub", label: "Total Expenses", key: "expTotal", drawer: "review-all" },
-
-        { type: "sec", label: "Savings, Dam & Tax" },
-        { label: is3 ? "Dam Fill (3-mo over 12m)" : "Dam Fill (1-mo over 12m)", key: "dam", drawer: "dam-basis" },
-        { label: "Pay Yourself First (10%)", key: "pyf", drawer: "pyf-explain" },
-        { label: "SARS Tax Set-Aside (30%)", key: "tax", drawer: "tax-explain" },
-
-        { type: "req", label: "Required Household Gross", key: "reqHH", drawer: "gap-explain" },
-        { type: "sub", label: "Johnny's Own Required Gross", key: "reqJohnny", drawer: "jeannine-explain" },
-        { type: "gap", label: "Monthly Gap (Income − Required)", key: "gap", drawer: "gap-explain" }
-      ];
-
-      // Desktop table
-      const thead = `<thead><tr>
-        <th>Line item</th>
-        ${MONTHS.map((m, i) => `<th class="${i===2?'col-squeeze':''}">${m}</th>`).join("")}
-        <th class="col-total">2027 Total</th>
-        <th class="col-total">Monthly Avg</th>
-      </tr></thead>`;
-
-      const tbody = rowSpecs.map(r => {
-        if (r.type === "sec") {
-          return `<tr class="sec-row"><td colspan="15">${r.label}</td></tr>`;
-        }
-        const cls = [
-          r.type === "sub" ? "sub-row" : "",
-          r.type === "req" ? "req-row" : "",
-          r.type === "gap" ? "gap-row" : "",
-          r.drawer ? "clickable" : ""
-        ].filter(Boolean).join(" ");
-        const attr = r.drawer ? `data-drawer="${r.drawer}"` : "";
-        return `<tr class="${cls}" ${attr}>
-          <td>${r.label} ${r.drawer ? '<span class="chev">›</span>' : ''}</td>
-          ${ms.map((m, i) => `<td class="num ${i===2?'col-squeeze':''}">${fmtShort(m[r.key])}</td>`).join("")}
-          <td class="num col-total">${fmtShort(ann[r.key])}</td>
-          <td class="num col-total">${fmtShort(ann[r.key]/12)}</td>
-        </tr>`;
-      }).join("");
-
-      document.getElementById("budget-table").innerHTML = thead + `<tbody>${tbody}</tbody>`;
-
-      // Mobile pills
-      const pillsEl = document.getElementById("mobile-month-pills");
-      pillsEl.innerHTML = MONTHS.map((m, i) => `
-        <button class="month-pill ${currentMobileMonth===i?'active':''} ${i===2?'squeeze':''}" data-m="${i}">${m}${i===2?' ★':''}</button>
-      `).join("") + `<button class="month-pill ${currentMobileMonth===12?'active':''}" data-m="12">2027 Total</button>`;
-
-      pillsEl.querySelectorAll(".month-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          currentMobileMonth = Number(btn.dataset.m);
-          renderMonthlyBudget();
-        });
-      });
-
-      // Mobile card
-      const isAnn = currentMobileMonth === 12;
-      const d = isAnn ? ann : ms[currentMobileMonth];
-      const title = isAnn ? "2027 Full-Year Total" : `${MONTHS[currentMobileMonth]} 2027`;
-      const phaseNote = isAnn
-        ? "Sum of all 12 months (Jan–Dec 2027)"
-        : (currentMobileMonth < 2 ? "Phase 1: Rent + Bond + Rental income"
-          : currentMobileMonth === 2 ? "Phase 2 (Transition squeeze): Rent + Bond, no rental income"
-          : "Phase 3 (Steady state): Bond only, no rent, no rental income");
-
-      const mCardHtml = `
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
-          <h3 style="font-size:16px;font-weight:700;">${title}</h3>
-          <span class="badge ${currentMobileMonth===2?'badge-warm':(currentMobileMonth>=3&&!isAnn?'badge-accent':'badge-muted')}">${isAnn ? '12 months' : (currentMobileMonth===2?'Squeeze':currentMobileMonth>=3?'Steady':'Pre-move')}</span>
-        </div>
-        <div style="font-size:12.5px;color:var(--ink-muted);margin-bottom:10px;">${phaseNote}</div>
-        ${rowSpecs.map(r => {
-          if (r.type === "sec") return `<div class="mcard-sec">${r.label}</div>`;
-          const c = r.type === "sub" ? "sub" : r.type === "gap" ? "gap" : r.type === "req" ? "req" : "";
-          const attr = r.drawer ? `data-drawer="${r.drawer}"` : "";
-          return `<div class="mcard-row ${c} ${r.drawer?'clickable':''}" ${attr}>
-            <span>${r.label}</span>
-            <span class="num">${fmtR(d[r.key])}</span>
-          </div>`;
-        }).join("")}
-      `;
-      document.getElementById("mobile-month-card").innerHTML = mCardHtml;
-    }
-
-    /* === DRAWER CONTENT === */
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("drawer-backdrop");
-    const dTitle = document.getElementById("drawer-title");
-    const dSub = document.getElementById("drawer-sub");
-    const dBody = document.getElementById("drawer-body");
+    const titleEl = document.getElementById("drawer-title");
+    const subEl = document.getElementById("drawer-sub");
+    const bodyEl = document.getElementById("drawer-body");
+    const closeBtn = document.getElementById("drawer-close");
+
+    function openDrawer(key) {
+      const item = ITEMS[key];
+      if (!item) return;
+      titleEl.textContent = item.title;
+      subEl.textContent = item.group;
+      bodyEl.innerHTML = `
+        <span class="drawer-tag">${item.tag}</span>
+        <div class="drawer-compare">
+          <div class="drawer-stat">
+            <div class="lbl">Budget figure</div>
+            <div class="val num">${item.budget}</div>
+          </div>
+          <div class="drawer-stat">
+            <div class="lbl">Statement / Basis</div>
+            <div class="val num">${item.statement}</div>
+          </div>
+        </div>
+        <p class="drawer-note">${item.note}</p>
+        <a class="drawer-cta" href="statements.html">View full statement transactions →</a>
+      `;
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      closeBtn.focus();
+    }
 
     function closeDrawer() {
       drawer.classList.remove("open");
       backdrop.classList.remove("open");
-      document.body.style.overflow = "";
     }
-    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+
+    document.querySelectorAll("[data-item]").forEach((btn) => {
+      btn.addEventListener("click", () => openDrawer(btn.dataset.item));
+    });
+    closeBtn.addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
-
-    function merchantTableHtml(merchants) {
-      return `<table class="merchant-table">
-        <thead><tr><th>Merchant / Payee</th><th>Avg / month</th></tr></thead>
-        <tbody>
-          ${merchants.map(m => `
-            <tr>
-              <td>
-                <div class="m-name">${m.name} <span class="badge ${badgeClass(m.tag)}" style="font-size:10px;padding:1px 6px;">${m.tag}</span></div>
-                <div class="m-meta">${m.months}${m.note ? " · " + m.note : ""}</div>
-              </td>
-              <td class="m-amt num">${fmtR(m.avg)}</td>
-            </tr>`).join("")}
-        </tbody>
-      </table>`;
-    }
-
-    function findExp(id) {
-      for (const g of DATA.expenseGroups) {
-        for (const it of g.items) if (it.id === id) return { group: g, item: it };
-      }
-      return null;
-    }
-
-    function renderBucketDrawer(bucket, title, intro) {
-      const items = [];
-      DATA.expenseGroups.forEach(g => g.items.forEach(it => {
-        if (bucket === "ALL" || it.bucket === bucket) items.push(it);
-      }));
-      const steadySum = items.reduce((a, it) => a + it.monthly, 0);
-      dTitle.textContent = title;
-      dSub.textContent = `Steady-state total: ${fmtR(steadySum)} / month`;
-      dBody.innerHTML = `
-        <div class="drawer-summary">${intro}</div>
-        ${items.map(it => `
-          <div class="drawer-group-head">
-            <span>${it.name} <span class="badge ${badgeClass(it.bucket)}">${it.bucket}</span></span>
-            <span class="num">${it.id === 'exp-rent' ? 'R0 Apr–Dec (R22.5k Jan–Mar)' : fmtR(it.monthly)}</span>
-          </div>
-          ${it.actualAvg ? `<div style="font-size:12px;color:var(--warm);margin-bottom:6px;">Budgeted at ${fmtR(it.monthly)}/m · Statement actuals below averaged ${fmtR(it.actualAvg)}/m</div>` : ""}
-          ${merchantTableHtml(it.merchants)}
-        `).join("")}
-      `;
-    }
-
-    function openDrawer(key) {
-      if (key.startsWith("inc:")) {
-        const id = key.slice(4);
-        const inc = DATA.income.find(x => x.id === id);
-        if (!inc) return;
-        dTitle.textContent = inc.name;
-        dSub.textContent = `${fmtR(inc.monthly)} / month · ${inc.monthsActive}`;
-        dBody.innerHTML = `<div class="drawer-summary">${inc.note}</div>` + merchantTableHtml(inc.merchants);
-      } else if (key === "income-all") {
-        dTitle.textContent = "All Current Income Sources";
-        dSub.textContent = "Steady-state (Mar–Dec): R122,598.67/m HH · Jan–Feb: R137,710.55/m HH";
-        dBody.innerHTML = `<div class="drawer-summary"><strong>Johnny's own:</strong> R112,598.67/m Mar–Dec (R127,710.55/m Jan–Feb with Rental). <strong>2027 annual:</strong> R1,381,407.80 Johnny / R1,501,407.80 Household.</div>`
-          + DATA.income.map(inc => `
-            <div class="drawer-group-head">
-              <span>${inc.name}</span>
-              <span class="num">${fmtR(inc.monthly)}/m</span>
-            </div>
-            ${merchantTableHtml(inc.merchants)}
-          `).join("");
-      } else if (key.startsWith("exp:")) {
-        const found = findExp(key.slice(4));
-        if (!found) return;
-        const it = found.item;
-        dTitle.textContent = it.name;
-        dSub.textContent = `${found.group.name} · ${it.bucket} · ${it.id === 'exp-rent' ? 'R22,500 Jan–Mar / R0 Apr–Dec' : fmtR(it.monthly) + '/m'}`;
-        let extra = "";
-        if (it.actualAvg) {
-          extra = `<div class="drawer-summary" style="background:var(--warm-soft);border-color:#FCD34D;color:var(--warm);"><strong>Budget cap vs statement actuals:</strong> Budgeted at <strong>${fmtR(it.monthly)}/m</strong>. The individual merchants below show the <strong>${fmtR(it.actualAvg)}/m</strong> statement actuals.</div>`;
-        }
-        dBody.innerHTML = `<div class="drawer-summary">${it.note}</div>${extra}${merchantTableHtml(it.merchants)}`;
-      } else if (key.startsWith("grp:")) {
-        const g = DATA.expenseGroups.find(x => x.id === key.slice(4));
-        if (!g) return;
-        const tot = g.items.reduce((a, it) => a + it.monthly, 0);
-        dTitle.textContent = g.name + " — Full Breakdown";
-        dSub.textContent = `Steady-state total: ${fmtR(tot)} / month`;
-        dBody.innerHTML = `<div class="drawer-summary">${g.footnote}</div>` + g.items.map(it => `
-          <div class="drawer-group-head">
-            <span>${it.name} <span class="badge ${badgeClass(it.bucket)}">${it.bucket}</span></span>
-            <span class="num">${it.id === 'exp-rent' ? 'R0 Apr–Dec (R22.5k Jan–Mar)' : fmtR(it.monthly)}</span>
-          </div>
-          ${merchantTableHtml(it.merchants)}
-        `).join("");
-      } else if (key === "bucket-nth") {
-        renderBucketDrawer("Nice-to-have", "Nice-to-Have Spending (R17,970.62/m)", "Everything currently classed as <strong>Nice-to-have</strong> is listed below by merchant so you can flag anything you disagree with (for example, the R5,999.99/m Apple charge or specific unclear items).");
-      } else if (key === "bucket-essential" || key === "dam-basis") {
-        renderBucketDrawer("Essential", key === "dam-basis" ? "Personal Dam Basis · Post-Move Essentials" : "Essential Living Expenses", "Post-move essentials total <strong>R29,101.23/m</strong> (1-month dam = R29,101.23; 3-month dam = R87,303.69). During Jan–Mar, Rent (R22,500/m) brings essentials to R51,601.23/m.");
-      } else if (key === "bucket-debt") {
-        renderBucketDrawer("Debt", "Debt Payments (R72,824.41/m)", "Payflex / PayJustNow (was R18,197.33/m) has been removed from the 2027 budget. Remaining monthly debt repayments are listed below.");
-      } else if (key === "bucket-interest") {
-        renderBucketDrawer("Interest", "Overdraft & Credit Card Interest (R5,350.53/m)", "Monthly interest cost of carrying overdraft and credit card balances.");
-      } else if (key === "review-nth-vs-ess" || key === "review-all") {
-        dTitle.textContent = "Review: Nice-to-Have vs Essential";
-        dSub.textContent = "Switch tabs to audit every merchant classification";
-        const renderTab = (tab) => {
-          const activeItems = [];
-          DATA.expenseGroups.forEach(g => g.items.forEach(it => {
-            if (it.bucket === tab) activeItems.push(it);
-          }));
-          const sum = activeItems.reduce((a, it) => a + it.monthly, 0);
-          dBody.innerHTML = `
-            <div class="drawer-tabs">
-              <button class="drawer-tab ${tab==='Nice-to-have'?'active':''}" data-rtab="Nice-to-have">Nice-to-have (R17,970.62)</button>
-              <button class="drawer-tab ${tab==='Essential'?'active':''}" data-rtab="Essential">Essential (R29,101.23)</button>
-              <button class="drawer-tab ${tab==='Debt'?'active':''}" data-rtab="Debt">Debt (R72,824.41)</button>
-            </div>
-            <div class="drawer-summary">Showing all <strong>${tab}</strong> items (${fmtR(sum)}/m steady-state). Review individual merchants below to spot anything that should move buckets.</div>
-            ${activeItems.map(it => `
-              <div class="drawer-group-head">
-                <span>${it.name}</span>
-                <span class="num">${it.id === 'exp-rent' ? 'R0 Apr–Dec (R22.5k Jan–Mar)' : fmtR(it.monthly)}</span>
-              </div>
-              ${merchantTableHtml(it.merchants)}
-            `).join("")}
-          `;
-          dBody.querySelectorAll(".drawer-tab").forEach(b => b.addEventListener("click", () => renderTab(b.dataset.rtab)));
-        };
-        renderTab("Nice-to-have");
-      } else if (key === "pyf-explain") {
-        dTitle.textContent = "Pay Yourself First (10%)";
-        dSub.textContent = "Money Reset wealth-building allocation";
-        dBody.innerHTML = `<div class="drawer-summary"><strong>Formula:</strong> (Expenses + Dam fill) ÷ 0.90.<br/><br/>This ensures 10% of every rand of after-tax income goes straight to Pay Yourself First before living expenses and debt take it all.</div>`;
-      } else if (key === "tax-explain") {
-        dTitle.textContent = "SARS Tax Set-Aside (30% Hypothesis)";
-        dSub.textContent = "Working hypothesis — not tax advice";
-        dBody.innerHTML = `<div class="drawer-summary"><strong>Formula:</strong> After-tax income needed ÷ 0.70.<br/><br/>Uses Johnny's own 30% gross tax figure as a conservative working hypothesis. Actual tax depends on entity structure, allowable deductions, and provisional payments already made. Confirm with a registered tax practitioner.</div>`;
-      } else if (key === "jeannine-explain") {
-        const steady = calcMonth(3);
-        const jm = calcMonth(0);
-        dTitle.textContent = "Jeannine's R10,000/m Contribution";
-        dSub.textContent = "Gross subtraction vs after-tax alternative";
-        dBody.innerHTML = `<div class="drawer-summary">
-          <strong>Current method (gross subtraction):</strong> Subtract R10,000 from total household gross needed.<br/>
-          • Steady-state (Apr–Dec): <strong>${fmtR(steady.reqJohnny)}/m</strong><br/>
-          • Transition (Jan–Mar): <strong>${fmtR(jm.reqJohnny)}/m</strong><br/><br/>
-          <strong>Alternative (if R10,000 is after-tax cash):</strong> (After-tax needed − R10,000) ÷ 0.70.<br/>
-          • Steady-state (Apr–Dec): <strong>${fmtR(steady.reqJohnnyAlt)}/m</strong><br/>
-          • Transition (Jan–Mar): <strong>${fmtR(jm.reqJohnnyAlt)}/m</strong><br/><br/>
-          <em>Flagged assumption:</em> Kept at R10,000/m for all 12 months, though her contribution may change once rent stops after March 2027.
-        </div>`;
-      } else if (key.startsWith("phase-") || key === "gap-explain") {
-        const ms = allMonths();
-        const ann = sumMonths(ms);
-        dTitle.textContent = "2027 Housing Phases & Monthly Gap";
-        dSub.textContent = currentScenario === "dam3" ? "3-month dam scenario" : "1-month dam scenario";
-        dBody.innerHTML = `<div class="drawer-summary">
-          <strong>Jan–Feb (Rent + Bond + Rental):</strong><br/>
-          Expenses ${fmtR(ms[0].expTotal)} · Required HH ${fmtR(ms[0].reqHH)} (Johnny ${fmtR(ms[0].reqJohnny)}) · Current HH ${fmtR(ms[0].incHH)} · Gap <strong>${fmtR(ms[0].gap)}/m</strong><br/><br/>
-          <strong>March (Transition Squeeze — Rent + Bond, No Rental):</strong><br/>
-          Expenses ${fmtR(ms[2].expTotal)} · Required HH ${fmtR(ms[2].reqHH)} (Johnny ${fmtR(ms[2].reqJohnny)}) · Current HH ${fmtR(ms[2].incHH)} · Gap <strong>${fmtR(ms[2].gap)}/m</strong><br/><br/>
-          <strong>Apr–Dec (Steady State — Bond Only):</strong><br/>
-          Expenses ${fmtR(ms[3].expTotal)} · Required HH ${fmtR(ms[3].reqHH)} (Johnny ${fmtR(ms[3].reqJohnny)}) · Current HH ${fmtR(ms[3].incHH)} · Gap <strong>${fmtR(ms[3].gap)}/m</strong><br/><br/>
-          <strong>Full Year 2027:</strong><br/>
-          Required HH ${fmtR(ann.reqHH)} (Johnny ${fmtR(ann.reqJohnny)}) · Current HH ${fmtR(ann.incHH)} · Annual Gap <strong>${fmtR(ann.gap)}</strong> (avg ${fmtR(ann.gap/12)}/m)
-        </div>`;
-      }
-
-      drawer.classList.add("open");
-      backdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    document.addEventListener("click", (e) => {
-      const target = e.target.closest("[data-drawer]");
-      if (target) openDrawer(target.dataset.drawer);
-    });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        const target = e.target.closest("[data-drawer]");
-        if (target) { e.preventDefault(); openDrawer(target.dataset.drawer); }
-      }
+      if (e.key === "Escape") closeDrawer();
     });
-
-    document.querySelectorAll(".scenario-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentScenario = btn.dataset.scenario;
-        document.querySelectorAll(".scenario-btn").forEach(b => {
-          const active = b.dataset.scenario === currentScenario;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        renderAll();
-      });
-    });
-
-    document.querySelectorAll(".wf-phase-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentWfPhase = btn.dataset.wfphase;
-        document.querySelectorAll(".wf-phase-btn").forEach(b => b.classList.toggle("active", b.dataset.wfphase === currentWfPhase));
-        renderWaterfall();
-      });
-    });
-
-    function renderAll() {
-      renderOverview();
-      renderWaterfall();
-      renderIncome();
-      renderExpenses();
-      renderMonthlyBudget();
-    }
-
-    renderAll();
-  })();
   </script>
 </body>
 </html>
